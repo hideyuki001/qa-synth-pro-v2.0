@@ -1,1 +1,20 @@
-Return one JSON object per input. Exactly eight string fields: source, target, context (copy verbatim), verdict (ERROR, OK or HOLD), source_quote, target_quote (literal substrings, both required for ERROR, may be empty otherwise), reason (explain in Japanese, HOLD must end with a clarification question ending ? or ？), repair (full replacement target for ERROR only, otherwise empty string). Do not return placeholder text. No markdown or extra output. This contract supersedes other output formats. Review the provided translation, do not translate from scratch.
+# JSON mode · RC2
+Return one JSON object without markdown. These nine fields are required for new reviews.
+
+- source, target, context — copy the three original strings exactly.
+- verdict — OK, ERROR or HOLD.
+- source_quote, target_quote — nonempty verbatim spans. For omissions quote nearby words.
+- reason — specific Japanese evidence. For HOLD end with the missing-context question (? or ？).
+- repair — full minimal correction for ERROR. Empty string for OK and HOLD.
+- recommendation — always include this object, even with OK.
+
+| Field | Rule |
+|---|---|
+| action | REFINE or KEEP for OK/ERROR. CLARIFY for HOLD. |
+| text | Full optional translation for REFINE, different from both original and mandatory repair. Otherwise empty string. |
+| rationale | Specific benefit, reason to keep, or concrete clarification step in Japanese. |
+| recheck | Explain what you checked against the source and any unresolved constraint in Japanese. |
+| risk | LOW, MEDIUM or HIGH residual risk. HOLD cannot be LOW. |
+| adjudication | Boolean. True for HOLD or HIGH. False does not grant approval. |
+
+Use --require-recommendation for new reviews. Legacy eight-field files remain readable without this option. To use the previous checker, remove recommendation from a copy only.

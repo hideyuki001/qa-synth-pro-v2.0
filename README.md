@@ -8,11 +8,22 @@ Public preview. To include this version in a fork, uncheck “Copy the default b
 
 Check short English or Chinese → Japanese translations with a human reviewer. Optional local software compares a review record to your input and checks the quoted passages. It does not generate translations or decide whether a repair is correct.
 
+## Review with AI
+Give [review.md](review.md) and an authorized source, draft and context to your AI. Every review includes a recommendation with a reason. Expect a full optional rewrite when it helps, a specific explanation when keeping the wording, or a clarification step when the meaning is unresolved. Mandatory corrections stay separate.
+
+[Optional edit](examples/refine.json) · [Keep](examples/keep.json) · [Required fix](examples/mandatory.json) · [Clarify](examples/clarify.json)
+
+For JSON also supply [FORMAT.md](FORMAT.md). The ninth field records the recommendation, rationale, recheck, residual risk and need for adjudication. The local checker validates the record. It does not generate suggestions or certify meaning.
+
+    python3 check.py examples/refine.json --input examples/original.json --require-recommendation
+
+Expect exit 3, pending human review. Omit the flag for legacy eight-field records.
+
 ## First review
 Unzip and open the folder containing **check.py**. Manual review only needs a UTF-8 text editor. The five-minute target has not been tested with new users.
 
 1. Open [input.json](examples/input.json). “Only after approval” became 承認前 (before). Decide whether to flag it. Compare [start.json](examples/start.json), where the repair restores the timing.
-2. Keep your own original in a separate file with source, target and context (use "" if absent). Follow [review.md](review.md) and [FORMAT.md](FORMAT.md), or give both files plus authorized data to an approved AI. Save the eight-field response as a single JSON object. Do not overwrite your original or send sensitive text to an unapproved service.
+2. Keep your own original in a separate file with source, target and context (use "" if absent). Follow [review.md](review.md) and [FORMAT.md](FORMAT.md), or give both files plus authorized data to an approved AI. Save the complete response as a single JSON object. Do not overwrite your original or send sensitive text to an unapproved service.
 3. Optional local check from that folder with Python 3.10+ (tested 3.12.16), no dependencies. Substitute py -3 on Windows. Use small trusted files.
 
     python3 check.py examples/start.json --input examples/input.json

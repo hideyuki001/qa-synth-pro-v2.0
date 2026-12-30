@@ -1,0 +1,18 @@
+{
+  "source": "Save the draft only after approval.",
+  "target": "承認前に下書きを保存してください。",
+  "context": "",
+  "verdict": "ERROR",
+  "source_quote": "only after approval",
+  "target_quote": "承認前",
+  "reason": "The timing is reversed. 保存の条件が逆転しています。",
+  "repair": "承認後にのみ下書きを保存してください。",
+  "recommendation": {
+    "action": "KEEP",
+    "text": "",
+    "rationale": "承認後にのみ、という制約が修正後の文に明示されているので、修正案を維持します。",
+    "recheck": "承認の前後と限定条件を再確認しました。",
+    "risk": "LOW",
+    "adjudication": false
+  }
+}

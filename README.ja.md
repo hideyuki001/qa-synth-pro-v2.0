@@ -8,12 +8,28 @@
 
 英日・中日の短文をレビューし、根拠を残すためのキットです。人または使用を許可したAIが翻訳を評価します。付属のPythonは引用と形式、元入力との一致を確認します。意味の正しさや納品可否は人が判断します。
 
+## AIで評価する
+[review.md](review.md) の全文と、利用許可のある原文・訳文・文脈をAIに渡します。通常の回答では、**毎回「改善案」と理由を表示**します。正訳でも具体的な利点があれば全文の別案を提示します。原訳が最適なら推奨表現と維持する理由を、不明点があれば確認方法を示します。必須の訂正と任意の変更は別です。
+
+例（正訳への任意改善）  
+原訳「詳細を表示するためには、ボタンをクリックしてください。」  
+改善案「詳細を表示するには、ボタンをクリックしてください。」  
+理由　「ため」を省いても、操作と目的は伝わります。
+
+[任意改善](examples/refine.json) · [原訳維持](examples/keep.json) · [必須修正](examples/mandatory.json) · [確認待ち](examples/clarify.json)
+
+JSONで保存する場合は [FORMAT.md](FORMAT.md) も渡し、下記の検査を使います。Pythonは提案の構造を検査します。文章の生成と意味の評価は人またはAIが担当します。
+
+    python3 check.py examples/refine.json --input examples/original.json --require-recommendation
+
+終了値3は人の確認待ちです。旧8項目の記録はオプションなしで読み込めます。新形式では引用を両方記入し、9番目の recommendation に改善方針・別案・理由・再確認・残存リスク・裁定の要否を記録します。
+
 ## 初回の手順
 ZIPを展開して **check.py が入ったフォルダ** を開きます。手動ならUTF-8対応のエディタだけで試せます。初回5分は目標で、実地測定はありません。
 
 1. [原文と訳文](examples/input.json) の only after approval が「承認前」に逆転しています。[記入例](examples/start.json) で修正箇所を確認します。
 2. 自分の原本は source（原文）、target（訳文）、context（文脈・指定用語、なければ空文字）の3項目で別に保存。人が確認するか、利用許可のあるAIに [評価手順](review.md) と [出力指定](FORMAT.md) と原本を渡します。機密資料は無断送信しないでください。
-3. 元の3文字列を変えずに verdict、source_quote、target_quote、reason、repair を加えた計8項目を別のJSONファイルに保存。すべて文字列です。原訳の主体・受け手・否定・条件・数値・確実性を照合し、意訳を許容します。ERRORなら両方の原文通りの引用と修正後の訳文全体を記入。訳抜けは近くの語句を引用します。OKとHOLDの修正欄は空文字。HOLDの理由は具体的な質問で終えます（? または ？）。
+3. 元の3文字列を変えずに verdict、source_quote、target_quote、reason、repair を加えた基本8項目（文字列）と recommendation（オブジェクト）を別のJSONファイルに保存。原訳の主体・受け手・否定・条件・数値・確実性を照合し、意訳を許容します。ERRORなら両方の原文通りの引用と修正後の訳文全体を記入。訳抜けは近くの語句を引用します。OKとHOLDの修正欄は空文字。HOLDの理由は具体的な質問で終えます（? または ？）。
 4. 任意の検査は 同じフォルダで実行。Python 3.10以上、実測は3.12.16。追加依存なし。Windowsは python3 を py -3 に置換。
 
     python3 check.py examples/start.json --input examples/input.json

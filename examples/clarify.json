@@ -1,0 +1,18 @@
+{
+  "source": "Close it.",
+  "target": "タブを閉じます。",
+  "context": "画面不明",
+  "source_quote": "it",
+  "target_quote": "タブ",
+  "reason": "対象を特定できません。閉じるのはタブですか、ウィンドウですか？",
+  "verdict": "HOLD",
+  "repair": "",
+  "recommendation": {
+    "action": "CLARIFY",
+    "text": "",
+    "rationale": "画面IDを照会し、ウィンドウが対象なら「ウィンドウを閉じます」に変更します。",
+    "recheck": "閉じる操作は一致し、対象だけが未確定です。",
+    "risk": "MEDIUM",
+    "adjudication": true
+  }
+}

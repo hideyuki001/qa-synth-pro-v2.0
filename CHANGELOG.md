@@ -1,4 +1,7 @@
 # 2.0.1-rc2 · public preview / 公開試験版
+AI review update / AI評価の更新 · Every new review includes an optional improvement, a justified keep decision or a clarification step, plus residual risk. Added --require-recommendation. Existing eight-field records remain supported. No automatic approval.
+必須修正と任意改善を分離。新しい評価では提案と理由を毎回記録します。
+
 Preview fix / 試験版修正 · Accept symbol-only repairs such as ≥ and →, preserve combining marks and reject canonically equivalent edits. Literal input and quote checks are unchanged.
 演算子・記号だけの修正と結合文字の変化に対応。引用と原本は引き続き完全一致で確認します。
 
