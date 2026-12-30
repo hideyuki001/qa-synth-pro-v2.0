@@ -4,6 +4,12 @@
 
 **[Download RC2 ZIP / 試験版ZIP](https://github.com/hideyuki001/qa-synth-pro-v2.0/archive/refs/heads/v2.0.1-rc2.zip)** · [日本語の使い方](https://github.com/hideyuki001/qa-synth-pro-v2.0/blob/v2.0.1-rc2/README.ja.md) · [English guide](https://github.com/hideyuki001/qa-synth-pro-v2.0/blob/v2.0.1-rc2/README.md)
 
+**[AI review prompt / AIに渡す評価手順](https://github.com/hideyuki001/qa-synth-pro-v2.0/blob/v2.0.1-rc2/review.md)** · [Example / 正訳への改善案](https://github.com/hideyuki001/qa-synth-pro-v2.0/blob/v2.0.1-rc2/examples/refine.json) · [JSON format / 記録形式](https://github.com/hideyuki001/qa-synth-pro-v2.0/blob/v2.0.1-rc2/FORMAT.md)
+
+Give the AI review prompt, source, translation and context to your AI. Every review includes a recommendation with a reason. Mandatory corrections and optional rewrites are separate.
+
+AIに評価手順と原文・訳文・文脈を渡すと、毎回、改善案と理由を提示します。正訳でも読みやすくできる場合は別案を示し、原訳が最適なら維持する理由を、判断に必要な情報が足りなければ確認方法を示します。
+
 RC2 adds a local Python checker for review records, quoted passages and original input. A human still decides whether a translation is correct.
 
 RC2では、記録の形式・引用箇所・原本との一致を手元で確認できます。訳文の意味や修正案の採否は人が判断します。
