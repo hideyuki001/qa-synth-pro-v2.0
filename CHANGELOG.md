@@ -1,4 +1,7 @@
 # 2.0.1-rc2 · public preview / 公開試験版
+Preview fix / 試験版修正 · Accept symbol-only repairs such as ≥ and →, preserve combining marks and reject canonically equivalent edits. Literal input and quote checks are unchanged.
+演算子・記号だけの修正と結合文字の変化に対応。引用と原本は引き続き完全一致で確認します。
+
 Breaking CLI change: valid OK/ERROR now returns 3 (was 0), argument errors 64 (was 2). JSON replaces prose. HOLD still returns 2, now requires a question. Old records may need clarification or a real repair. --input is optional but required for provenance checks. No migration of originals.
 旧版の終了値0を期待する自動処理は変更が必要です。保留質問や仮記入の制約が追加されました。原本は上書きしないでください。
 

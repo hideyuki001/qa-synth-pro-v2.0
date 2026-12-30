@@ -17,7 +17,22 @@ def clean(value):
 def meaningful(value):
     v = unicodedata.normalize("NFKC", clean(value)).casefold()
     token = ''.join(c for c in v if c.isalnum())
-    return bool(token) and token not in {"todo", "tbd", "placeholder", "fixme", "仮記入", "未記入", "入力してください"}
+    return bool(token) and token not in {"todo", "tbd", "placeholder", "fixme", "仮記入", "修正案を入力", "未記入", "入力してください"}
+
+def repair_text(value):
+    # Keep accents and combining operators. Never normalize the evidence itself.
+    visible = ''.join(c for c in value if unicodedata.category(c)[0] != 'C'
+                      and c not in '⠀ㅤᅟᅠﾠ')
+    return unicodedata.normalize("NFC", visible.strip())
+
+def usable_repair(value):
+    if not clean(value):
+        return False
+    if any(c.isalnum() for c in clean(value)):
+        return meaningful(value)
+    # Standalone operators, punctuation and UI icons are valid translations.
+    return clean(value) != '...' and any(
+        unicodedata.category(c)[0] in 'PS' for c in value)
 
 def load(path):
     return json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
@@ -53,7 +68,7 @@ def check(row):
         if (quote or verdict == "ERROR") and (not clean(quote) or quote not in row[key]):
             raise ValueError("check " + key + "_quote")
     if verdict == "ERROR":
-        if not meaningful(row["repair"]) or clean(row["repair"]) == clean(row["target"]):
+        if not usable_repair(row["repair"]) or repair_text(row["repair"]) == repair_text(row["target"]):
             raise ValueError("provide a changed target")
     elif row["repair"]:
         raise ValueError("no edits allowed for OK or HOLD")
