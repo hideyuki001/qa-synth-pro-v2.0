@@ -1,6 +1,16 @@
 # 🔁 QA Synth Pro v2.0 — Structural Translation Self-Review Template  
-  
-**[⬇ Download ZIP / 無料ダウンロード](https://github.com/hideyuki001/qa-synth-pro-v2.0/archive/refs/heads/hideyuki001.zip)** · **[Fork / 自分のGitHubに複製](https://github.com/hideyuki001/qa-synth-pro-v2.0/fork)** · [EN → JA example / 英日レビュー例](examples/en-ja_review.md)
+
+## [Try QA Synth Pro 2.0.1-rc2 / 公開試験版を試す](https://github.com/hideyuki001/qa-synth-pro-v2.0/tree/v2.0.1-rc2)
+
+**[Download RC2 ZIP / 試験版ZIP](https://github.com/hideyuki001/qa-synth-pro-v2.0/archive/refs/heads/v2.0.1-rc2.zip)** · [日本語の使い方](https://github.com/hideyuki001/qa-synth-pro-v2.0/blob/v2.0.1-rc2/README.ja.md) · [English guide](https://github.com/hideyuki001/qa-synth-pro-v2.0/blob/v2.0.1-rc2/README.md)
+
+RC2 adds a local Python checker for review records, quoted passages and original input. A human still decides whether a translation is correct.
+
+RC2では、記録の形式・引用箇所・原本との一致を手元で確認できます。訳文の意味や修正案の採否は人が判断します。
+
+## v2.0 · Manual template / 手動テンプレート
+
+**[⬇ Download v2.0 ZIP / 旧版ZIP](https://github.com/hideyuki001/qa-synth-pro-v2.0/archive/refs/heads/hideyuki001.zip)** · **[Fork / 自分のGitHubに複製](https://github.com/hideyuki001/qa-synth-pro-v2.0/fork)** · [EN → JA example / 英日レビュー例](examples/en-ja_review.md)
 
 Download the current repository as a ZIP to try the template. No fork or installation is required. To customize your own copy on GitHub, sign in and select **Fork**.
 
