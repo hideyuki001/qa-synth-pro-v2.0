@@ -1,87 +1,24 @@
-# 🔁 QA Synth Pro v2.0 — Structural Translation Self-Review Template  
-  
-**[⬇ Download ZIP / 無料ダウンロード](https://github.com/hideyuki001/qa-synth-pro-v2.0/archive/refs/heads/hideyuki001.zip)** · **[Fork / 自分のGitHubに複製](https://github.com/hideyuki001/qa-synth-pro-v2.0/fork)** · [EN → JA example / 英日レビュー例](examples/en-ja_review.md)
+# QA Synth Pro · 2.0.1-rc2
 
-Download the current repository as a ZIP to try the template. No fork or installation is required. To customize your own copy on GitHub, sign in and select **Fork**.
+**[Download RC2 ZIP / 試験版をダウンロード](https://github.com/hideyuki001/qa-synth-pro-v2.0/archive/refs/heads/v2.0.1-rc2.zip)** · [Fork](https://github.com/hideyuki001/qa-synth-pro-v2.0/fork)
 
-ZIPにはダウンロード時点の本家のファイルが入っています。利用だけならForkやインストールは不要です。自分のGitHubで編集する場合は、ログインして **Fork** を選んでください。
+Public preview. To include this version in a fork, uncheck “Copy the default branch only” and switch to v2.0.1-rc2.
 
-### Quick start / はじめに
+[日本語](README.ja.md) · [Checklist](review.md) · [Record format](FORMAT.md) · [Migration](CHANGELOG.md)
 
-1. Unzip and open [the sample review](examples/en-ja_review.md).  
-   ZIPを展開し、`examples/en-ja_review.md` をテキストエディタで開きます。
-2. Compare your source and draft using [the five review axes](docs/self_review_axes.md).  
-   `docs/self_review_axes.md` の5つの観点で原文と訳文を照合します。
-3. Record the passage, issue, evidence and suggested edit. Flag uncertain cases for human review.  
-   該当箇所、問題点、根拠、修正案を記録します。判断が難しい場合は保留にして人が確認します。
+Check short English or Chinese → Japanese translations with a human reviewer. Optional local software compares a review record to your input and checks the quoted passages. It does not generate translations or decide whether a repair is correct.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)  
-[![GitHub stars](https://img.shields.io/github/stars/hideyuki001/qa-synth-pro-v2.0?style=social)](https://github.com/hideyuki001/qa-synth-pro-v2.0/stargazers)  
-[![Release](https://img.shields.io/github/v/release/hideyuki001/qa-synth-pro-v2.0)](https://github.com/hideyuki001/qa-synth-pro-v2.0/releases)  
+## First review
+Unzip and open the folder containing **check.py**. Manual review only needs a UTF-8 text editor. The five-minute target has not been tested with new users.
 
-🎯 **Intended Audience**  
-Translators, translation trainees, educators, RLHF data curators
+1. Open [input.json](examples/input.json). “Only after approval” became 承認前 (before). Decide whether to flag it. Compare [start.json](examples/start.json), where the repair restores the timing.
+2. Keep your own original in a separate file with source, target and context (use "" if absent). Follow [review.md](review.md) and [FORMAT.md](FORMAT.md), or give both files plus authorized data to an approved AI. Save the eight-field response as a single JSON object. Do not overwrite your original or send sensitive text to an unapproved service.
+3. Optional local check from that folder with Python 3.10+ (tested 3.12.16), no dependencies. Substitute py -3 on Windows. Use small trusted files.
 
-This repository provides a **structured and retrainable self-review template** for translation quality assurance, focusing on **sentence-level structural fidelity** and **AI-alignment suitability**.
+    python3 check.py examples/start.json --input examples/input.json
 
----
+Expect VALID, ERROR, MATCH, UNVERIFIED, PENDING and auto_approve false, **exit 3**. ERROR describes the reviewer's judgment. MATCH means the three original strings agree. Without --input the origin is UNCHECKED. Exit 1 means invalid or unreadable record, 2 valid HOLD, 3 valid OK or ERROR awaiting human review, 64 incorrect arguments. Help alone exits 0. Never treat any code as acceptance.
 
-## 📐 Evaluation Axes (5D + Optional)
+4. Read the evidence against the original. For OK challenge the justification. For ERROR check the full repair for omissions or new errors. For HOLD answer the question before reassessment. Record a separate human decision using [decision.md](decision.md). This step is manual.
 
-1. **Semantic Layout** – Semantic core retention, syntax node mapping  
-2. **Structural Flow** – Syntactic trunk stability, punctuation, conjunction usage  
-3. **Spacetime Dynamics** – Temporal, causal, and emotional sequencing  
-4. **FPE Standards** – Post-editing corrections, style appropriateness, register consistency  
-5. **Neural Alignment** – Syntactic reproducibility, parallel corpus suitability  
-
-💭 **Optional**: Translation Resonance – Rhythm, imagery, poetic cadence
-
----
-
-## 📘 Documentation
-
-- `docs/system_instructions.md` → Full specification (8000 chars, transparency & reproducibility)  
-- `docs/scoring_logic.md` → Pseudo BLEU/ROUGE structural scoring logic  
-- `docs/self_review_axes.md` → Five-axis evaluation guide  
-- `docs/examples.md` → Sample reviews with revision proposals  
-
----
-
-## 🧪 Examples
-
-- `examples/en-ja_review.md` → English→Japanese review case  
-- `examples/cn-ja_review.md` → Chinese→Japanese review case  
-- `examples/en-fr_review.md` → English→French review case  
-
----
-
-## 📂 Repository Structure
-
-- `docs/` → Full specifications & guides  
-- `examples/` → Case studies (EN→JA, CN→JA, EN→FR, …)  
-- `templates/` → Self-review forms for Notion, Google Docs, Word (planned)  
-
----
-
-## ⚙️ Deployment
-
-✅ Usable as a self-review sheet in **Notion / Google Docs / Word**  
-✅ Compatible with BLEU/ROUGE auto-scores (comparative comments)  
-✅ Exportable to JSON/CSV for **RLHF training and translation QA education**
-
----
-
-## 🚀 Usage
-
-Try this example / 練習用の例
-
-| Item / 項目 | Review / レビュー |
-| --- | --- |
-| Source / 原文 | Save the draft only after approval. |
-| Draft / 訳文 | 承認前に下書きを保存してください。 |
-| Issue / 問題 | “Before” reverses the timing. 「承認前」は原文の条件と逆です。 |
-| Revision / 修正案 | 承認後にのみ下書きを保存してください。 |
-
-This is a manual review template. The illustrative scores in the guide are not measured BLEU or ROUGE results.
-
-手動レビュー用のテンプレートです。ガイドの疑似スコアはBLEU・ROUGEの実測値ではありません。
+Run tests with `python3 -B -m unittest discover -s tests`. [Limits](LIMITS.md) · [MIT](LICENSE) (keep notice). Templates are optional note sheets, legacy files include simulated scores.

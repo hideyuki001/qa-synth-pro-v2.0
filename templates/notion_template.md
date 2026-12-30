@@ -62,7 +62,12 @@
 
 ---
 
-## 📊 Recommended Score (推奨スコア)
-- BLEU (擬似値): [  ] /100
-- ROUGE-L (擬似値): [  ] /1.00
-- 総合評価: **S / A / B**
+
+## Decision / 判定
+OK / ERROR / HOLD
+
+Evidence / 根拠：
+
+Question if unresolved / 保留時の質問：
+
+Reviewer / 確認者：

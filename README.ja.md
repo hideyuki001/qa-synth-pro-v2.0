@@ -1,0 +1,33 @@
+# QA Synth Pro · 2.0.1-rc2
+
+**[Download RC2 ZIP / 試験版をダウンロード](https://github.com/hideyuki001/qa-synth-pro-v2.0/archive/refs/heads/v2.0.1-rc2.zip)** · [Fork](https://github.com/hideyuki001/qa-synth-pro-v2.0/fork)
+
+公開試験版です。Forkで試す場合は既定ブランチだけをコピーする設定を外し、v2.0.1-rc2 を選んでください。
+
+[English](README.md) · [変更点](CHANGELOG.md) · [限界](LIMITS.md)
+
+英日・中日の短文をレビューし、根拠を残すためのキットです。人または使用を許可したAIが翻訳を評価します。付属のPythonは引用と形式、元入力との一致を確認します。意味の正しさや納品可否は人が判断します。
+
+## 初回の手順
+ZIPを展開して **check.py が入ったフォルダ** を開きます。手動ならUTF-8対応のエディタだけで試せます。初回5分は目標で、実地測定はありません。
+
+1. [原文と訳文](examples/input.json) の only after approval が「承認前」に逆転しています。[記入例](examples/start.json) で修正箇所を確認します。
+2. 自分の原本は source（原文）、target（訳文）、context（文脈・指定用語、なければ空文字）の3項目で別に保存。人が確認するか、利用許可のあるAIに [評価手順](review.md) と [出力指定](FORMAT.md) と原本を渡します。機密資料は無断送信しないでください。
+3. 元の3文字列を変えずに verdict、source_quote、target_quote、reason、repair を加えた計8項目を別のJSONファイルに保存。すべて文字列です。原訳の主体・受け手・否定・条件・数値・確実性を照合し、意訳を許容します。ERRORなら両方の原文通りの引用と修正後の訳文全体を記入。訳抜けは近くの語句を引用します。OKとHOLDの修正欄は空文字。HOLDの理由は具体的な質問で終えます（? または ？）。
+4. 任意の検査は 同じフォルダで実行。Python 3.10以上、実測は3.12.16。追加依存なし。Windowsは python3 を py -3 に置換。
+
+    python3 check.py examples/start.json --input examples/input.json
+
+例の出力は VALID（形式適合）、ERROR（記入者の訳文判定）、MATCH（元入力一致）、UNVERIFIED（意味未検証）、PENDING（未承認）、auto_approve=false。終了値は3です。--input を省くと原本は未照合です。
+
+|終了値|意味|
+|---|---|
+|1|記録不正・入力不一致・読取失敗|
+|2|形式適合、要確認 HOLD|
+|3|形式適合、OK または ERROR、人の確認待ち|
+|64|引数誤り|
+|0|ヘルプ表示。承認を表さない|
+
+5. 理由と判定の矛盾、引用の対応、修正後の訳抜けと追加を人が確認。保留は質問を解決して再評価します。[採否票](decision.md)を別に残してください。自動承認機能はありません。
+
+テストは `python3 -B -m unittest discover -s tests`。旧資料 legacy/ の疑似値は実測値ではありません。[MIT](LICENSE) の表示を保持してください。
