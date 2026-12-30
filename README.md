@@ -1,4 +1,19 @@
 # 🔁 QA Synth Pro v2.0 — Structural Translation Self-Review Template  
+  
+**[⬇ Download ZIP / 無料ダウンロード](https://github.com/hideyuki001/qa-synth-pro-v2.0/archive/refs/heads/hideyuki001.zip)** · **[Fork / 自分のGitHubに複製](https://github.com/hideyuki001/qa-synth-pro-v2.0/fork)** · [EN → JA example / 英日レビュー例](examples/en-ja_review.md)
+
+Download the current repository as a ZIP to try the template. No fork or installation is required. To customize your own copy on GitHub, sign in and select **Fork**.
+
+ZIPにはダウンロード時点の本家のファイルが入っています。利用だけならForkやインストールは不要です。自分のGitHubで編集する場合は、ログインして **Fork** を選んでください。
+
+### Quick start / はじめに
+
+1. Unzip and open [the sample review](examples/en-ja_review.md).  
+   ZIPを展開し、`examples/en-ja_review.md` をテキストエディタで開きます。
+2. Compare your source and draft using [the five review axes](docs/self_review_axes.md).  
+   `docs/self_review_axes.md` の5つの観点で原文と訳文を照合します。
+3. Record the passage, issue, evidence and suggested edit. Flag uncertain cases for human review.  
+   該当箇所、問題点、根拠、修正案を記録します。判断が難しい場合は保留にして人が確認します。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)  
 [![GitHub stars](https://img.shields.io/github/stars/hideyuki001/qa-synth-pro-v2.0?style=social)](https://github.com/hideyuki001/qa-synth-pro-v2.0/stargazers)  
@@ -58,8 +73,15 @@ This repository provides a **structured and retrainable self-review template** f
 
 ## 🚀 Usage
 
-Example self-review workflow:
+Try this example / 練習用の例
 
-```bash
-# Evaluate a translation draft with pseudo scoring
-python evaluate.py --input my_translation.txt --axes 5 --output review.json
+| Item / 項目 | Review / レビュー |
+| --- | --- |
+| Source / 原文 | Save the draft only after approval. |
+| Draft / 訳文 | 承認前に下書きを保存してください。 |
+| Issue / 問題 | “Before” reverses the timing. 「承認前」は原文の条件と逆です。 |
+| Revision / 修正案 | 承認後にのみ下書きを保存してください。 |
+
+This is a manual review template. The illustrative scores in the guide are not measured BLEU or ROUGE results.
+
+手動レビュー用のテンプレートです。ガイドの疑似スコアはBLEU・ROUGEの実測値ではありません。
