@@ -1,8 +1,8 @@
-# QA Synth Pro · 2.0.1-rc2
+# QA Synth Pro · 2.0.1rc3 development candidate
 
 **[Download RC2 ZIP](https://github.com/hideyuki001/qa-synth-pro-v2.0/archive/refs/heads/v2.0.1-rc2.zip)** · [Fork](https://github.com/hideyuki001/qa-synth-pro-v2.0/fork)
 
-Public preview. To include this version in a fork, uncheck “Copy the default branch only” and switch to v2.0.1-rc2.
+Development candidate on a public development branch; the linked RC2 remains the existing public preview. To include this version in a fork, uncheck “Copy the default branch only” and switch to v2.0.1-rc2.
 
 [Japanese guide](README.ja.md) · [Checklist](review.md) · [Record format](FORMAT.md) · [Migration](CHANGELOG.md)
 
@@ -18,6 +18,10 @@ For JSON also supply [FORMAT.md](FORMAT.md). The ninth field records the recomme
     python3 check.py examples/refine.json --input examples/original.json --require-recommendation
 
 Expect exit 3, pending human review. Omit the flag for legacy eight-field records.
+
+## Installation
+
+The complete source ZIP works without installation. The optional Python package adds the `qa-synth-pro` command while retaining `check.py`. See the [installation and troubleshooting guide](INSTALL.md).
 
 ## First review
 Unzip and open the folder containing **check.py**. Manual review only needs a UTF-8 text editor. The five-minute target has not been tested with new users.
