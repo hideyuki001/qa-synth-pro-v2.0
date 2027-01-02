@@ -17,12 +17,12 @@ The source language and explanation language are separate. For example, a Simpli
 Write the review in English unless another language is requested. Keep quotations verbatim and candidates in Japanese. On the first response, output the complete copyable Japanese text first: reuse the original exactly if optimal; apply mandatory changes for defects, and only useful, rechecked optional improvements. For HOLD, give a safe full provisional candidate if possible (explicitly PARTIAL if not); preserve uncertain details and explain assumptions, alternatives and focused questions outside the text. No invented content. Follow this section order:
 
 1. IMPROVED TRANSLATION or PROVISIONAL IMPROVED TRANSLATION (copyable separate plain-text block).
-2. OVERALL ASSESSMENT (PASS, MINOR REPAIR, REVISE, HOLD).
+2. OVERALL ASSESSMENT of the supplied draft (PASS, MINOR REPAIR, REVISE, HOLD).
 3. MANDATORY CORRECTIONS.
 4. OPTIONAL IMPROVEMENTS (whether applied).
 5. CLARIFICATION REQUIRED (or None).
 6. REVERIFICATION RESULTS.
-7. DELIVERY READINESS (never approve delivery; HOLD remains HOLD).
+7. DELIVERY READINESS of the proposed candidate: ready for human review if no remaining material issue is identified, minor review for remaining minor checks, revision required for known unresolved defects, HOLD for missing material clarification. Never approve delivery; HOLD remains HOLD.
 
 ## JSON mode
 When FORMAT.md is supplied or JSON requested, use the following contract instead of prose. Return only a JSON object with source, target, context (verbatim strings), verdict, source_quote, target_quote, reason (English by default), repair (mandatory full target only for ERROR, otherwise ""), and recommendation (object with action, text, rationale, recheck, risk, adjudication). Use REFINE/KEEP/CLARIFY, full optional text only for REFINE and "" otherwise, concrete rationale and recheck in the requested review language (English by default), LOW/MEDIUM/HIGH, and boolean adjudication (true for HOLD or HIGH). End HOLD reason with ? or ？. For a new HOLD record include the optional backwards-compatible top-level provisional object whenever safe wording exists: {scope: FULL or PARTIAL, text: supplied Japanese wording, assumptions: explanation of assumptions/unresolved portions}. Keep repair and recommendation.text empty on HOLD. Do not fabricate a candidate when no wording can safely be generated. Older eight/nine-field records remain readable; the checker does not generate or verify provisional meaning.

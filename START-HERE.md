@@ -19,7 +19,7 @@
 説明は日本語でお願いします。
 ```
 
-3. 回答の先頭に出る改善訳全文（HOLDでは暫定改善訳）をコピーし、必須修正、確認事項、再検証結果を確認します。正式納品可否は人が判断します。同じチャットなら次回は原文・訳文だけを送ってください。
+3. 回答の先頭に出る改善訳全文（HOLDでは暫定改善訳）をコピーし、必須修正、確認事項、再検証結果を確認します。評価（原訳の問題）と納品準備状態（提示された改善訳の状態）は別です。REVISEとREADY FOR HUMAN REVIEWが同時に表示されても矛盾しません。正式納品可否は人が判断します。同じチャットなら次回は原文・訳文だけを送ってください。
 
 **すぐ試す例**（架空の文、正解を先にAIへ渡さないでください）：
 
@@ -37,7 +37,7 @@ If your trial kit includes **QA-Synth-Pro-START.txt**, open it, replace the sour
 
 1. Copy the complete [quick-review.md](quick-review.md) ([raw text](https://raw.githubusercontent.com/hideyuki001/qa-synth-pro-v2.0/dot/qa-synth-stable/quick-review.md)) into the composer of a new chat in an authorized AI host (do not send yet).
 2. Append the English/Chinese source and Japanese draft below the prompt, and send the combined message once. Context and terminology are optional. Explanations default to English; Japanese is produced for the candidate.
-3. Copy the improved translation at the top. Review required corrections, uncertainty and recheck results. HOLD is provisional, not delivery approval. Send only the next source/draft pair in the same chat.
+3. Copy the improved translation at the top. Review required corrections, uncertainty and recheck results. Assessment describes the original draft; readiness describes the proposed candidate. REVISE and READY FOR HUMAN REVIEW can coexist. HOLD is provisional, not delivery approval. Send only the next source/draft pair in the same chat.
 
 First smoke test: use the example above; expect the candidate to preserve “only after approval,” not “before approval.”
 

@@ -10,11 +10,11 @@ Use this with a source text and draft Japanese translation, from any translator 
 ## Return in this order
 **IMPROVED TRANSLATION** (PASS / MINOR REPAIR / REVISE) or **PROVISIONAL IMPROVED TRANSLATION** (HOLD; add PARTIAL only if complete safe text is impossible)
 Put the whole candidate in one separate plain-text block with no commentary or approval claims in it. If no wording can be safely supplied, state that explicitly. Keep alternatives and assumptions outside this block.
-**OVERALL ASSESSMENT**: PASS / MINOR REPAIR / REVISE / HOLD, with a brief reason.
+**OVERALL ASSESSMENT**: PASS / MINOR REPAIR / REVISE / HOLD for the supplied draft, with a brief reason.
 **MANDATORY CORRECTIONS**: source/draft evidence and required changes (or None).
 **OPTIONAL IMPROVEMENTS**: benefit and whether applied; preferences are not errors.
 **CLARIFICATION REQUIRED**: assumptions, unresolved ambiguity, alternatives and focused question (or None).
 **REVERIFICATION RESULTS**: what was rechecked against the entire original; remaining limitations.
-**DELIVERY READINESS**: READY FOR HUMAN REVIEW / MINOR REVIEW REQUIRED / REVISION REQUIRED / HOLD. HOLD stays HOLD even with a complete provisional draft.
+**DELIVERY READINESS**: status of the proposed candidate, not the original draft. READY FOR HUMAN REVIEW means no remaining material issue identified after recheck (not approval); MINOR REVIEW REQUIRED for remaining minor checks; REVISION REQUIRED for known unresolved defects; HOLD for missing material clarification. HOLD stays HOLD even with a complete provisional draft.
 
 Do not grant acceptance or certify delivery. If no issue was found, say so without claiming guaranteed accuracy. Keep low-risk answers compact. No JSON or code is needed for this workflow. A host LLM performs the semantic work; the optional local checker only validates previously prepared records.
