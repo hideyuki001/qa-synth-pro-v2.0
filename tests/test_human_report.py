@@ -11,15 +11,15 @@ def example(name):
 
 class HumanReport(unittest.TestCase):
     def test_keep_original(self):
-        r,o=example('keep');out=human_report(r,o);self.assertIn('candidate for human review\n'+r['target'],out);self.assertIn('Meaning: UNVERIFIED; acceptance: PENDING; auto_approve: false',out)
+        r,o=example('keep');out=human_report(r,o);self.assertIn('IMPROVED TRANSLATION\n'+r['target'],out);self.assertIn('Meaning: UNVERIFIED; acceptance: PENDING; auto_approve: false',out)
     def test_optional_never_automatic(self):
-        r,o=example('refine');out=human_report(r,o);self.assertIn('candidate for human review\n'+r['target'],out);self.assertIn('Not applied automatically',out);self.assertNotIn('candidate for human review\n'+r['recommendation']['text'],out)
+        r,o=example('refine');out=human_report(r,o);self.assertIn('IMPROVED TRANSLATION\n'+r['target'],out);self.assertIn('Not applied automatically',out);self.assertNotIn('IMPROVED TRANSLATION\n'+r['recommendation']['text'],out)
     def test_error_mandatory(self):
-        r,o=example('mandatory');r['recommendation']['risk']='LOW';r['recommendation']['adjudication']=False;out=human_report(r,o);self.assertIn('candidate for human review\n'+r['repair'],out)
+        r,o=example('mandatory');r['recommendation']['risk']='LOW';r['recommendation']['adjudication']=False;out=human_report(r,o);self.assertIn('IMPROVED TRANSLATION\n'+r['repair'],out)
     def test_hold_no_final(self):
-        r,o=example('clarify');out=human_report(r,o);self.assertIn('No final candidate',out);self.assertIn('DELIVERY READINESS\nHOLD',out);self.assertNotIn('candidate for human review\n'+r['target'],out)
+        r,o=example('clarify');out=human_report(r,o);self.assertIn('No final candidate',out);self.assertIn('DELIVERY READINESS\nHOLD',out);self.assertNotIn('IMPROVED TRANSLATION\n'+r['target'],out)
     def test_adjudication_no_final(self):
-        r,o=example('mandatory');r['recommendation']['risk']='HIGH';r['recommendation']['adjudication']=True;out=human_report(r,o);self.assertIn('PROVISIONAL WORDING',out);self.assertIn('No final candidate',out);self.assertNotIn('candidate for human review\n'+r['repair'],out)
+        r,o=example('mandatory');r['recommendation']['risk']='HIGH';r['recommendation']['adjudication']=True;out=human_report(r,o);self.assertIn('PROVISIONAL IMPROVED TRANSLATION',out);self.assertIn('No final candidate',out);self.assertFalse(out.startswith('IMPROVED TRANSLATION\n'))
     def test_input_required(self):
         r,o=example('keep');
         for original in (None,dict(o,context='changed')):
@@ -27,7 +27,7 @@ class HumanReport(unittest.TestCase):
     def test_cli_input_bound_and_exit(self):
         row,orig=example('refine');
         with tempfile.TemporaryDirectory() as d:
-            r=Path(d)/'record.json';o=Path(d)/'original.json';r.write_text(json.dumps(row));o.write_text(json.dumps(orig));base=[sys.executable,"-B",'-I',str(ROOT/'check.py'),str(r),'--human-report'];good=subprocess.run(base+['--input',str(o)],capture_output=True);bad=subprocess.run(base,capture_output=True);self.assertEqual(good.returncode,3);self.assertIn(b'FINAL TRANSLATION',good.stdout);self.assertEqual(bad.returncode,1);self.assertEqual(json.loads(bad.stdout)['record'],'INVALID')
+            r=Path(d)/'record.json';o=Path(d)/'original.json';r.write_text(json.dumps(row));o.write_text(json.dumps(orig));base=[sys.executable,"-B",'-I',str(ROOT/'check.py'),str(r),'--human-report'];good=subprocess.run(base+['--input',str(o)],capture_output=True);bad=subprocess.run(base,capture_output=True);self.assertEqual(good.returncode,3);self.assertIn(b'IMPROVED TRANSLATION',good.stdout);self.assertEqual(bad.returncode,1);self.assertEqual(json.loads(bad.stdout)['record'],'INVALID')
 
     def test_raw_terminal_control_refused(self):
         r,o=example('keep');r['reason']='Evidence \x1b[2J text';
@@ -56,7 +56,7 @@ class HumanReport(unittest.TestCase):
             validate(r,dict(o,target=o['target'].replace('\r\n','\n')),True)
         out=human_report(r,o)
         self.assertNotIn('\r',out)
-        self.assertIn('candidate for human review\n'+r['target'].replace('\r\n','\n'),out)
+        self.assertIn('IMPROVED TRANSLATION\n'+r['target'].replace('\r\n','\n'),out)
         self.assertIn('Meaning: UNVERIFIED',out)
         self.assertEqual(json.dumps(r,ensure_ascii=False),before)
 
@@ -107,4 +107,4 @@ class HumanReport(unittest.TestCase):
         out=human_report(r,o)
         self.assertIn(r['recommendation']['text'].replace('\r\n','\n'),out)
         self.assertIn('Not applied automatically',out)
-        self.assertNotIn('candidate for human review\n'+r['recommendation']['text'].replace('\r\n','\n'),out)
+        self.assertNotIn('IMPROVED TRANSLATION\n'+r['recommendation']['text'].replace('\r\n','\n'),out)

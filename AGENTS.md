@@ -3,8 +3,8 @@
 This repository is a prompt-based translation review workflow plus a small offline structural JSON checker. It is not an LLM, translation engine, semantic verifier or delivery authority.
 
 ## Use the product
-- For a human or an approved AI host: read README.md and quick-review.md; provide source and draft Japanese text. Keep material errors, optional improvements and unresolved questions separate.
-- For an integration: read FORMAT.md and spec/review-record.schema.json (new nine-field shape), then spec/cli-contract.json. Use the local checker with the unmodified original JSON and --require-recommendation. Use --human-report only for an input-bound record. Legacy eight-field records are supported without that flag.
+- For a human or an approved AI host: read README.md and quick-review.md; provide source and draft Japanese text. Put the complete copyable Japanese translation first; if HOLD, present safe full provisional wording when possible or explicitly partial wording, with assumptions/clarification outside the translation. HOLD never becomes approval. Keep material errors, optional improvements and unresolved questions separate.
+- For an integration: read FORMAT.md and spec/review-record.schema.json (nine required fields, optional HOLD-only provisional extension), then spec/cli-contract.json. Use the local checker with the unmodified original JSON and --require-recommendation. Use --human-report only for an input-bound record. Legacy eight-field records are supported without that flag; older nine-field records remain valid. Never fabricate missing provisional wording in the checker.
 - Exit 2/3 means pending clarification/review, never formal approval. Meaning remains UNVERIFIED. A literal quote or a valid schema is insufficient to prove a semantic claim.
 
 ## Verify changes

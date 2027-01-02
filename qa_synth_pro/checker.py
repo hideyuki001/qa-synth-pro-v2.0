@@ -75,7 +75,8 @@ def check(row, require_recommendation=False):
     extended = type(row) is dict and "recommendation" in row
     if require_recommendation and not extended:
         raise ValueError("recommendation required")
-    expected = fields + (["recommendation"] if extended else [])
+    provisional = type(row) is dict and "provisional" in row
+    expected = fields + (["recommendation"] if extended else []) + (["provisional"] if provisional else [])
     if type(row) is not dict or set(row) != set(expected):
         raise ValueError("expected exactly " + ", ".join(expected))
     for key in fields:
@@ -104,6 +105,18 @@ def check(row, require_recommendation=False):
         raise ValueError("no edits allowed for OK or HOLD")
     if extended:
         check_recommendation(row)
+    if provisional:
+        if not extended or verdict != "HOLD":
+            raise ValueError("provisional is allowed only for a HOLD review with recommendation")
+        draft = row["provisional"]
+        if type(draft) is not dict or set(draft) != {"scope", "text", "assumptions"}:
+            raise ValueError("invalid provisional fields")
+        if any(type(v) is not str for v in draft.values()):
+            raise ValueError("invalid provisional types")
+        if draft["scope"] not in ("FULL", "PARTIAL"):
+            raise ValueError("invalid provisional scope")
+        if not usable_repair(draft["text"]) or not meaningful(draft["assumptions"]):
+            raise ValueError("provide provisional wording and explain assumptions or unresolved scope")
     return verdict
 
 def validate(row, original=None, require_recommendation=False):
@@ -120,6 +133,8 @@ def validate(row, original=None, require_recommendation=False):
 
     if "recommendation" in row:
         result["recommendation"] = row["recommendation"]
+    if "provisional" in row:
+        result["provisional"] = row["provisional"]
     return result
 
 def display_text(value):
@@ -138,33 +153,49 @@ def human_report(row, original):
     rec = row["recommendation"]
     verdict = result["verdict"]
     base = row["repair"] if verdict == "ERROR" else row["target"]
-    mandatory = display_text(row["repair"]) if verdict == "ERROR" else "None recorded"
     stop = verdict == "HOLD" or rec["risk"] == "HIGH" or rec["adjudication"]
-    # Prefer the mandatory repair or original. Never automatically apply an
-    # optional rewrite, nor designate an unresolved record as final.
+    # Never synthesize missing wording or promote a provisional draft.
+    clarification = "None recorded."
+    mandatory = ("Full mandatory repair (reported):\n" + display_text(row["repair"])
+                 if verdict == "ERROR" else
+                 "No separate mandatory repair recorded. See reported issues below."
+                 if verdict == "HOLD" else "None recorded.")
     if verdict == "HOLD":
         readiness = "HOLD"
-        translation = "No final candidate — clarification required."
+        header = "PROVISIONAL IMPROVED TRANSLATION"
+        draft = row.get("provisional")
+        if draft is None:
+            translation = "No provisional translation supplied in this record."
+            clarification = "No final candidate — clarification required."
+        else:
+            if draft["scope"] == "PARTIAL":
+                header += " (PARTIAL — not a complete draft)"
+            translation = display_text(draft["text"])
+            clarification = "No final candidate — clarification required.\nAssumptions / unresolved scope: " + display_text(draft["assumptions"])
     elif stop:
         readiness = "REVISION REQUIRED"
-        translation = "No final candidate — human adjudication required.\n\nPROVISIONAL WORDING (not approved)\n" + display_text(base)
+        header = "PROVISIONAL IMPROVED TRANSLATION"
+        translation = display_text(base)
+        clarification = "No final candidate — human adjudication required."
     else:
         readiness = "READY FOR HUMAN REVIEW"
+        header = "IMPROVED TRANSLATION"
         translation = display_text(base)
     optional = (display_text(rec["text"]) + "\nNot applied automatically. " + display_text(rec["rationale"])
                 if rec["action"] == "REFINE" and not stop else
                 ("Not applied; resolve the recorded risk first. " + display_text(rec["rationale"])
-                 if rec["action"] == "REFINE" else display_text(rec["rationale"])))
-    # Labels are the local renderer's; all rationale/evidence/recheck text is
-    # a supplied review claim and has not been independently semantically verified.
+                 if rec["action"] == "REFINE" else
+                 "None applied. " + display_text(rec["rationale"]) if rec["action"] == "KEEP"
+                 else "None applied."))
+    # Wording and semantic claims come from the supplied record, not the checker.
     rendered = "\n\n".join([
-        "FINAL TRANSLATION — candidate for human review\n" + translation,
-        "MANDATORY CORRECTION (reported)\n" + mandatory,
-        "OPTIONAL IMPROVEMENTS / NEXT STEP (reported)\n" + optional,
-        "EVIDENCE (literal anchors matched; reason is a reviewer claim)\nSource: " + display_text(row["source_quote"]) + "\nDraft: " + display_text(row["target_quote"]) + "\nReason: " + display_text(row["reason"]),
-        "REVERIFICATION (reported, not independently checked)\n" + display_text(rec["recheck"]),
-        "REMAINING RISKS\nRecorded risk: " + rec["risk"] + "\nHuman adjudication: " + str(rec["adjudication"]) + "\nMeaning: UNVERIFIED; acceptance: PENDING; auto_approve: false",
-        "DELIVERY READINESS\n" + readiness,
+        header + "\n" + translation,
+        "OVERALL ASSESSMENT\nReported verdict: " + verdict + "\nMeaning: UNVERIFIED; acceptance: PENDING; auto_approve: false",
+        "MANDATORY CORRECTIONS\n" + mandatory + "\nReported evidence (literal anchors matched):\nSource: " + display_text(row["source_quote"]) + "\nDraft: " + display_text(row["target_quote"]) + "\nReason: " + display_text(row["reason"]),
+        "OPTIONAL IMPROVEMENTS\n" + optional,
+        "CLARIFICATION REQUIRED\n" + clarification + ("\n" + display_text(rec["rationale"]) if verdict == "HOLD" else ""),
+        "REVERIFICATION RESULTS\nReported, not independently checked:\n" + display_text(rec["recheck"]),
+        "DELIVERY READINESS\n" + readiness + "\nRecorded risk: " + rec["risk"] + "\nHuman adjudication: " + str(rec["adjudication"]) + "\nNo automatic approval.",
     ])
     # Prevent raw terminal control sequences from rendering as commands or
     # overwriting labels. Keep JSON mode available, preserving all raw fields.
@@ -177,7 +208,7 @@ def main(argv=None):
     parser.add_argument("file", type=Path)
     parser.add_argument("--input",type=Path,help="Original JSON with source, target and context")
     parser.add_argument("--require-recommendation", action="store_true", help="Require the full AI review format")
-    parser.add_argument("--human-report", action="store_true", help="Render an input-bound nine-field record as a human review report")
+    parser.add_argument("--human-report", action="store_true", help="Render an input-bound review record as a human review report")
     args = parser.parse_args(argv)
     try:
         original = load(args.input) if args.input else None

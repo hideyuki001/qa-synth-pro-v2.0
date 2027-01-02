@@ -11,7 +11,7 @@ class IntegrationSpec(unittest.TestCase):
     def test_nine_field_shape_and_output_contract(self):
         schema=json.loads((ROOT/'spec/review-record.schema.json').read_text(encoding='utf8'))
         contract=json.loads((ROOT/'spec/cli-contract.json').read_text(encoding='utf8'))
-        self.assertEqual(set(schema['required']),set(schema['properties']))
+        self.assertEqual(set(schema['required']) | {'provisional'},set(schema['properties']))
         self.assertEqual(set(contract['original']['fields']),{'source','target','context'})
         self.assertEqual(contract['exit_codes']['2'],'valid HOLD pending clarification')
         self.assertEqual(contract['exit_codes']['3'],'valid OK or ERROR pending review')

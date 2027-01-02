@@ -1,6 +1,6 @@
 # Installation and first verification
 
-Development candidate 2.0.1rc3; not a published release. No API key or network access is required for record checking. The software verifies review record structure and literal evidence, not translation accuracy.
+Development candidate 2.0.1rc4; not a published release. No API key or network access is required for record checking. The software verifies review record structure and literal evidence, not translation accuracy.
 
 ## Start without installing a package
 
@@ -38,7 +38,7 @@ Run the source regression suite with `python3 -B -m unittest discover -s tests`.
 
 ## Human-readable report
 
-Add `--human-report` to an input-bound nine-field record check. No host is contacted; the existing verdict/exit codes apply. The report preserves the mandatory repair or original and separates optional suggestions. A missing original, invalid record, or missing recommendation is rejected. High-risk or disputed records have no final candidate. Windows-style CRLF line endings inside a displayed field are rendered as ordinary newlines (LF internally; the terminal may use its native line endings). The original strings and exact source/draft/context binding are unchanged. A lone carriage return or other raw terminal control characters are still refused; use JSON mode to retain the record unchanged. Human-readable reports are written as UTF-8 when redirected; open the saved text with a UTF-8 editor. JSON remains the default for automation. For an input-and-draft-only workflow use [quick-review.md](quick-review.md) in an approved host instead.
+Add `--human-report` to an input-bound review record check. No host is contacted; the existing verdict/exit codes apply. The report preserves the mandatory repair or original and separates optional suggestions. A missing original, invalid record, or missing recommendation is rejected. High-risk or disputed records have no final candidate. A supplied HOLD-only provisional object is displayed first, marked provisional (or partial), and exit 2 remains unchanged. Legacy HOLD records without supplied wording cannot produce a translation. Windows-style CRLF line endings inside a displayed field are rendered as ordinary newlines (LF internally; the terminal may use its native line endings). The original strings and exact source/draft/context binding are unchanged. A lone carriage return or other raw terminal control characters are still refused; use JSON mode to retain the record unchanged. Human-readable reports are written as UTF-8 when redirected; open the saved text with a UTF-8 editor. JSON remains the default for automation. For an input-and-draft-only workflow use [quick-review.md](quick-review.md) in an approved host instead.
 
 ## Verify a committed candidate distribution
 

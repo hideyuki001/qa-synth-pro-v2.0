@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "QA Synth Pro nine-field review record (interchange shape)",
+  "title": "QA Synth Pro review record (nine required fields; optional HOLD draft)",
   "description": "This schema documents shape and conditional types only. Use the local checker with the original input for exact text/quote binding and further constraints. It does not verify semantic accuracy or approval.",
   "type": "object",
   "additionalProperties": false,
@@ -14,6 +14,7 @@
     "target_quote": {"type": "string", "minLength": 1},
     "reason": {"type": "string", "minLength": 1},
     "repair": {"type": "string"},
+    "provisional": {"type":"object","additionalProperties":false,"required":["scope","text","assumptions"],"properties":{"scope":{"enum":["FULL","PARTIAL"]},"text":{"type":"string","minLength":1},"assumptions":{"type":"string","minLength":1}}},
     "recommendation": {
       "type": "object",
       "additionalProperties": false,
@@ -33,6 +34,7 @@
     }
   },
   "allOf": [
+    {"if":{"required":["provisional"]},"then":{"properties":{"verdict":{"const":"HOLD"}}}},
     {"if": {"properties": {"verdict": {"const": "ERROR"}}}, "then": {"properties": {"repair": {"minLength": 1}}}, "else": {"properties": {"repair": {"const": ""}}}},
     {"if": {"properties": {"verdict": {"const": "HOLD"}}}, "then": {"properties": {"recommendation": {"properties": {"action": {"const": "CLARIFY"}, "risk": {"enum": ["MEDIUM", "HIGH"]}, "adjudication": {"const": true}}}}}, "else": {"properties": {"recommendation": {"properties": {"action": {"enum": ["KEEP", "REFINE"]}}}}}}
   ]

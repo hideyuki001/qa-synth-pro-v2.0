@@ -1,3 +1,7 @@
+# 2.0.1rc4 · development candidate (not released)
+
+Require the full improved translation first in prose mode, including safe provisional text for HOLD. Add a backward-compatible optional HOLD-only provisional object, separate assumptions, partial label, and seven-section human report. No fabricated translation from absent fields; unchanged exact input binding, verdicts, exit codes and approval boundary.
+
 # 2.0.1rc3 · development candidate (not released)
 
 Add repeatable exact-commit source ZIP and offline wheel/clean-install verification, plus contribution, data-safety and candidate release notes.

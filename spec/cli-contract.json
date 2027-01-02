@@ -1,11 +1,54 @@
 {
   "purpose": "Offline structural checker of a review record; no translation generation, semantic certification or automatic approval",
-  "entries": ["python check.py", "python -m qa_synth_pro", "qa-synth-pro"],
+  "entries": [
+    "python check.py",
+    "python -m qa_synth_pro",
+    "qa-synth-pro"
+  ],
   "input": "UTF-8 JSON review record",
-  "original": {"flag":"--input", "fields":["source","target","context"], "exact_decoded_strings":true},
-  "new_review": {"flag":"--require-recommendation","schema":"review-record.schema.json"},
-  "human_report": {"flag":"--human-report","requires_original":true,"requires_recommendation":true,"output":"UTF-8 human-readable report","crlf_display_normalization_only":true},
-  "exit_codes": {"0":"help only","1":"invalid record or error","2":"valid HOLD pending clarification","3":"valid OK or ERROR pending review","64":"invalid arguments"},
-  "valid_output_guarantees":{"record":"VALID","meaning":"UNVERIFIED","acceptance":"PENDING","auto_approve":false},
-  "limitations":"The JSON schema is a descriptive interchange contract; exact original matching, quote membership and remaining constraints require the implementation. A valid record is not evidence of semantic correctness or formal approval."
+  "original": {
+    "flag": "--input",
+    "fields": [
+      "source",
+      "target",
+      "context"
+    ],
+    "exact_decoded_strings": true
+  },
+  "new_review": {
+    "flag": "--require-recommendation",
+    "schema": "review-record.schema.json",
+    "optional_extension": "provisional: HOLD only, scope FULL or PARTIAL, text and assumptions; legacy records accepted"
+  },
+  "human_report": {
+    "flag": "--human-report",
+    "requires_original": true,
+    "requires_recommendation": true,
+    "output": "UTF-8 human-readable report",
+    "crlf_display_normalization_only": true,
+    "headings": [
+      "IMPROVED TRANSLATION or PROVISIONAL IMPROVED TRANSLATION",
+      "OVERALL ASSESSMENT",
+      "MANDATORY CORRECTIONS",
+      "OPTIONAL IMPROVEMENTS",
+      "CLARIFICATION REQUIRED",
+      "REVERIFICATION RESULTS",
+      "DELIVERY READINESS"
+    ],
+    "hold_without_provisional": "No provisional translation supplied; never fabricate; exit 2"
+  },
+  "exit_codes": {
+    "0": "help only",
+    "1": "invalid record or error",
+    "2": "valid HOLD pending clarification",
+    "3": "valid OK or ERROR pending review",
+    "64": "invalid arguments"
+  },
+  "valid_output_guarantees": {
+    "record": "VALID",
+    "meaning": "UNVERIFIED",
+    "acceptance": "PENDING",
+    "auto_approve": false
+  },
+  "limitations": "The JSON schema is a descriptive interchange contract; exact original matching, quote membership and remaining constraints require the implementation. A valid record is not evidence of semantic correctness or formal approval."
 }

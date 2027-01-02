@@ -18,7 +18,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLES = {
     "start": 3, "refine": 3, "mandatory": 3, "keep": 3,
-    "clarify": 2, "complex-review": 3, "zh-tw-review": 3,
+    "clarify": 2, "provisional-hold": 2, "complex-review": 3, "zh-tw-review": 3,
 }
 
 def run(cmd, *, cwd, env, expected=0, report=False):
