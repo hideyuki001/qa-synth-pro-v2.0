@@ -37,7 +37,7 @@ jobs:
           PIP_DISABLE_PIP_VERSION_CHECK: "1"
         run: |
           set -eu
-          git archive --format=zip -o ../candidate.zip HEAD
+          git -c core.autocrlf=false -c core.eol=lf archive --format=zip -o ../candidate.zip HEAD
           python3 -m zipfile -e ../candidate.zip ../build-source
           mkdir ../wheel
           python3 -m pip wheel --no-index --no-deps --no-build-isolation --wheel-dir ../wheel ../build-source

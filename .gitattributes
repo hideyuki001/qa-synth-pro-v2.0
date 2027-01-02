@@ -1,0 +1,5 @@
+# Canonical repository source text for cross-platform archives and pure wheels.
+# This does not change the handling of external user-provided review records.
+* text=auto eol=lf
+*.whl binary
+*.zip binary

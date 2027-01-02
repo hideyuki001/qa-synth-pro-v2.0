@@ -53,7 +53,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="qa-dist-") as directory:
         work = Path(directory)
         archive = work / "source.zip"
-        run(["git", "-C", ROOT, "archive", "--format=zip", "-o", archive, commit], cwd=ROOT, env=env)
+        run(["git", "-C", ROOT, "-c", "core.autocrlf=false", "-c", "core.eol=lf", "archive", "--format=zip", "-o", archive, commit], cwd=ROOT, env=env)
         source = work / "source"
         with zipfile.ZipFile(archive) as z:
             for entry in z.infolist():
@@ -61,6 +61,14 @@ def main():
                 if path.is_absolute() or ".." in path.parts or "\\" in entry.filename:
                     raise RuntimeError("Unsafe archive path")
             z.extractall(source)
+        # Explicitly bind package source to the committed Git blobs, not the
+        # runner's checkout/archive line-ending conversion configuration.
+        for file in (source/"qa_synth_pro").glob("*.py"):
+            rel=file.relative_to(source).as_posix()
+            blob=run(["git","-C",ROOT,"show",f"{commit}:{rel}"],cwd=ROOT,env=env)
+            if file.read_bytes()!=blob:
+                raise RuntimeError(f"Source archive differs from committed blob: {rel}")
+        print("Archive package bytes match committed Git blobs",flush=True)
         # Verify the complete source ZIP from its own checkout, not a dirty tree.
         run([py,"-B","-m","unittest","discover","-s","tests","-q"],cwd=source,env=env,report=True)
         print("Exact source ZIP regression PASS", commit, flush=True)
