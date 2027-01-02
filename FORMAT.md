@@ -19,4 +19,6 @@ Return one JSON object without markdown. These nine fields are required for new 
 | risk | LOW, MEDIUM or HIGH residual risk. HOLD cannot be LOW. |
 | adjudication | Boolean. True for HOLD or HIGH. False does not grant approval. |
 
+For multiple material errors, use the existing reason field to distinguish issues. Select verbatim source and target anchors (one contiguous string per field); the local checker only checks these literal fields and the record structure. It cannot establish the truth or completeness of other explanations, quotations inside reason, or the repair. A human must review them. Do not introduce new fields into the nine-field contract.
+
 Use --require-recommendation for new reviews. Legacy eight-field files remain readable without this option. To use the previous checker, remove recommendation from a copy only.

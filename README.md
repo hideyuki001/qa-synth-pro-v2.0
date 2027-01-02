@@ -11,7 +11,7 @@ Check short English or Chinese → Japanese translations with a human reviewer. 
 ## Review with AI
 Give [review.md](review.md) and an authorized source, draft and context to your AI. Review explanations default to English. You can request another language. Every review includes a recommendation with a reason. Expect a full optional rewrite when it helps, a specific explanation when keeping the wording, or a clarification step when the meaning is unresolved. Mandatory corrections stay separate.
 
-[Optional edit](examples/refine.json) · [Keep](examples/keep.json) · [Required fix](examples/mandatory.json) · [Clarify](examples/clarify.json)
+[Multi-issue example](examples/complex-review.json) · [Traditional Chinese example](examples/zh-tw-review.json) · [Optional edit](examples/refine.json) · [Keep](examples/keep.json) · [Required fix](examples/mandatory.json) · [Clarify](examples/clarify.json)
 
 For JSON also supply [FORMAT.md](FORMAT.md). The ninth field records the recommendation, rationale, recheck, residual risk and need for adjudication. The local checker validates the record. It does not generate suggestions or certify meaning.
 

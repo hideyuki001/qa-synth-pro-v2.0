@@ -1,0 +1,18 @@
+{
+  "source": "The controller may restart only after the operator has confirmed both sensors. It must not bypass the interlock.",
+  "target": "コントローラーは、オペレーターがいずれかのセンサーを確認した後に再起動できる。インターロックを解除してもよい。",
+  "context": "Industrial software manual",
+  "verdict": "ERROR",
+  "source_quote": "only after the operator has confirmed both sensors. It must not bypass the interlock.",
+  "target_quote": "オペレーターがいずれかのセンサーを確認した後に再起動できる。インターロックを解除してもよい。",
+  "reason": "1. “both sensors” is changed to “いずれかのセンサー”; “only after” is not explicit. 2. “must not bypass” becomes “解除してもよい”, reversing the restriction. Both errors affect safe operation.",
+  "repair": "コントローラーは、オペレーターが両方のセンサーを確認した後に限り再起動できる。インターロックを迂回してはならない。",
+  "recommendation": {
+    "action": "KEEP",
+    "text": "",
+    "rationale": "The mandatory repair restores both constraints without changing the actor.",
+    "recheck": "Both sensors, restart timing and the prohibition are retained; no new operating rule added.",
+    "risk": "HIGH",
+    "adjudication": true
+  }
+}

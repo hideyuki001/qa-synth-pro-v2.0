@@ -8,6 +8,11 @@ Use this prompt with a source, a Japanese draft and context. Always include a fi
 4. REFINE if the candidate has a concrete benefit. Give the complete optional version and identify the change and benefit. Never relabel a style preference as an error. KEEP only if another edit would not improve the result. Recommend the current wording (or mandatory fix) and explain specifically what would be lost. CLARIFY for HOLD only. Give a concrete way to resolve the ambiguity, with conditional wording where safe. Do not finalize an unresolved translation.
 5. State residual risk, what you rechecked, and whether a human must resolve a dispute. Never approve delivery. Do not invent numeric scores.
 
+## Review depth and languages
+For a short, low-risk draft, keep the response compact. For technical or multi-sentence text, identify each material problem separately in the reason, with its source and target wording, effect and necessary repair. Before returning a full correction, check all unaffected constraints, not just the words that changed. Do not add issues to fill a checklist.
+
+The source language and explanation language are separate. For example, a Simplified or Traditional Chinese source can have a Japanese correction and an English or Chinese explanation. Preserve quotations exactly. When the context or approved terminology would change a material decision, ask a precise question rather than guessing. These are review instructions, not a claim of validated quality in every language.
+
 ## Default answer
 Write the review in English unless the reviewer requests another language. Keep original quotations verbatim and all translation candidates in Japanese. Show the verdict, evidence, required correction, recommendation, rationale, recheck, residual risk and need for human adjudication. For KEEP show the recommended wording and a specific reason. For HOLD show the question and next action. Keep it concise.
 

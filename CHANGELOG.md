@@ -1,6 +1,6 @@
 # 2.0.1rc3 · development candidate (not released)
 
-Package the existing checker with an optional CLI entry point and installation guide. The original script, verdict contract, evidence fields and exit codes remain compatible. Source/installed parity tests are added. No semantic accuracy improvement is claimed.
+Package the existing checker with an optional CLI entry point and installation guide. The original script, verdict contract, evidence fields and exit codes remain compatible. Source/installed parity tests are added. No semantic accuracy improvement is claimed. Add risk-adaptive review and separate explanation-language guidance, plus multi-issue English and Traditional Chinese synthetic records. The nine-field contract is unchanged; textual reasons are not verified for meaning.
 
 # 2.0.1-rc2 · public preview
 Review explanations now default to English. Request Japanese explicitly to retain the previous language. The record schema and exit codes are unchanged.
