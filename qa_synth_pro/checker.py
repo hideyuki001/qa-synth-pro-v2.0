@@ -122,20 +122,70 @@ def validate(row, original=None, require_recommendation=False):
         result["recommendation"] = row["recommendation"]
     return result
 
+def human_report(row, original):
+    """Render a verified record for a human; never certify semantic accuracy."""
+    if original is None:
+        raise ValueError("human report requires original input (--input)")
+    result = validate(row, original, require_recommendation=True)
+    rec = row["recommendation"]
+    verdict = result["verdict"]
+    base = row["repair"] if verdict == "ERROR" else row["target"]
+    mandatory = row["repair"] if verdict == "ERROR" else "None recorded"
+    stop = verdict == "HOLD" or rec["risk"] == "HIGH" or rec["adjudication"]
+    # Prefer the mandatory repair or original. Never automatically apply an
+    # optional rewrite, nor designate an unresolved record as final.
+    if verdict == "HOLD":
+        readiness = "HOLD"
+        translation = "No final candidate — clarification required."
+    elif stop:
+        readiness = "REVISION REQUIRED"
+        translation = "No final candidate — human adjudication required.\n\nPROVISIONAL WORDING (not approved)\n" + base
+    else:
+        readiness = "READY FOR HUMAN REVIEW"
+        translation = base
+    optional = (rec["text"] + "\nNot applied automatically. " + rec["rationale"]
+                if rec["action"] == "REFINE" and not stop else
+                ("Not applied; resolve the recorded risk first. " + rec["rationale"]
+                 if rec["action"] == "REFINE" else rec["rationale"]))
+    # Labels are the local renderer's; all rationale/evidence/recheck text is
+    # a supplied review claim and has not been independently semantically verified.
+    rendered = "\n\n".join([
+        "FINAL TRANSLATION — candidate for human review\n" + translation,
+        "MANDATORY CORRECTION (reported)\n" + mandatory,
+        "OPTIONAL IMPROVEMENTS / NEXT STEP (reported)\n" + optional,
+        "EVIDENCE (literal anchors matched; reason is a reviewer claim)\nSource: " + row["source_quote"] + "\nDraft: " + row["target_quote"] + "\nReason: " + row["reason"],
+        "REVERIFICATION (reported, not independently checked)\n" + rec["recheck"],
+        "REMAINING RISKS\nRecorded risk: " + rec["risk"] + "\nHuman adjudication: " + str(rec["adjudication"]) + "\nMeaning: UNVERIFIED; acceptance: PENDING; auto_approve: false",
+        "DELIVERY READINESS\n" + readiness,
+    ])
+    # Prevent raw terminal control sequences from rendering as commands or
+    # overwriting labels. Keep JSON mode available, preserving all raw fields.
+    if any((ord(c) < 32 and c not in "\n\t") or 127 <= ord(c) <= 159 for c in rendered):
+        raise ValueError("human report contains terminal control characters; use JSON mode")
+    return rendered
+
 def main(argv=None):
     parser = Parser(description=__doc__,allow_abbrev=False)
     parser.add_argument("file", type=Path)
     parser.add_argument("--input",type=Path,help="Original JSON with source, target and context")
     parser.add_argument("--require-recommendation", action="store_true", help="Require the full AI review format")
+    parser.add_argument("--human-report", action="store_true", help="Render an input-bound nine-field record as a human review report")
     args = parser.parse_args(argv)
     try:
         original = load(args.input) if args.input else None
         if args.input and not isinstance(original,dict):
             raise ValueError("invalid original")
-        result = validate(load(args.file),original,args.require_recommendation)
+        row = load(args.file)
+        if args.human_report:
+            report = human_report(row, original)
+            verdict = row["verdict"]  # already validated by human_report
+        else:
+            report = None
+            result = validate(row, original, args.require_recommendation)
+            verdict = result["verdict"]
     except (OSError, ValueError, RecursionError) as error:
         message = str(error) if type(error) is ValueError else "invalid file or JSON"
         print(json.dumps(dict(record="INVALID",auto_approve=False,error=message)))
         return 1
-    print(json.dumps(result))
-    return 2 if result["verdict"] == "HOLD" else 3
+    print(report if report is not None else json.dumps(result))
+    return 2 if verdict == "HOLD" else 3

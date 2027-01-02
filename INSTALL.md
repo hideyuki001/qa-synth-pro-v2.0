@@ -35,3 +35,7 @@ The source script, `python -m qa_synth_pro` and installed `qa-synth-pro` share o
 - Exit 3: inspect the JSON; this is a pending review, not a successful translation verdict.
 
 Run the source regression suite with `python3 -B -m unittest discover -s tests`. The package is a checker only; [review.md](review.md) and [FORMAT.md](FORMAT.md) remain the instructions for a human or approved AI reviewer.
+
+## Human-readable report
+
+Add `--human-report` to an input-bound nine-field record check. No host is contacted; the existing verdict/exit codes apply. The report preserves the mandatory repair or original and separates optional suggestions. A missing original, invalid record, or missing recommendation is rejected. High-risk or disputed records have no final candidate. Raw terminal control characters (including carriage returns) are refused by the human reporter; use JSON mode to retain the record unchanged. JSON remains the default for automation. For an input-and-draft-only workflow use [quick-review.md](quick-review.md) in an approved host instead.

@@ -8,6 +8,20 @@ Development candidate on a public development branch; the linked RC2 remains the
 
 Check short English or Chinese → Japanese translations with a human reviewer. Optional local software compares a review record to your input and checks the quoted passages. It does not generate translations or decide whether a repair is correct.
 
+## Quick start: Review and improve
+For anyone who needs to check Japanese translations (including non-Japanese-speaking users), open [quick-review.md](quick-review.md) in [Raw form](https://raw.githubusercontent.com/hideyuki001/qa-synth-pro-v2.0/dot/qa-synth-stable/quick-review.md), give the prompt to an approved AI you already use, and paste the original and draft together. Context is optional. The AI returns a separate, copyable Japanese candidate, mandatory fixes, optional suggestions, evidence, recheck and unresolved risks. No JSON or programming is needed. Use the same chat for future reviews; no paid API is required by this prompt. The host, not this repository, supplies semantic evaluation. Never send confidential content to an unapproved AI. A HOLD has no finalized candidate.
+
+Example input (invented):
+
+> Source: Save the file only after approval.
+> Draft: 承認前にファイルを保存してください。
+
+Example final candidate (illustrative, not delivery approval):
+
+> 承認後に限り、ファイルを保存してください。
+
+For a local human-readable report from a **previously generated** nine-field record with its original input, run `python3 check.py examples/refine.json --input examples/original.json --human-report`. This renders safely selected wording and the reported reasons; it does not generate or independently verify meaning. Optional refinements are not automatically applied. High risk, HOLD or requested human adjudication cannot produce finalized wording. Exit 3/2 still indicates pending human review.
+
 ## Review with AI
 Give [review.md](review.md) and an authorized source, draft and context to your AI. Review explanations default to English. You can request another language. Every review includes a recommendation with a reason. Expect a full optional rewrite when it helps, a specific explanation when keeping the wording, or a clarification step when the meaning is unresolved. Mandatory corrections stay separate.
 
