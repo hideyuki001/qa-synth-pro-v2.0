@@ -35,7 +35,18 @@
       "REVERIFICATION RESULTS",
       "DELIVERY READINESS"
     ],
-    "hold_without_provisional": "No provisional translation supplied; never fabricate; exit 2"
+    "hold_without_provisional": "No provisional translation supplied; never fabricate; exit 2",
+    "report_language": {
+      "flag": "--report-language",
+      "default": "en",
+      "choices": [
+        "en",
+        "ja",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "scope": "section headings only; supplied text and machine states unchanged"
+    }
   },
   "exit_codes": {
     "0": "help only",

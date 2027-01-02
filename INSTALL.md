@@ -1,6 +1,6 @@
 # Installation and first verification
 
-Development candidate 2.0.1rc4; not a published release. No API key or network access is required for record checking. The software verifies review record structure and literal evidence, not translation accuracy.
+Development candidate 2.0.1; not a published release. No API key or network access is required for record checking. The software verifies review record structure and literal evidence, not translation accuracy.
 
 ## Start without installing a package
 
@@ -49,3 +49,5 @@ A portable wheel is built once on a runner with the declared build backend. On a
 CI uses a single verified portable wheel built on Linux and passes that exact artifact (same-run ID and SHA-256) to Windows/macOS for clean offline installation and source/ZIP/installed output checks. Use the recorded CI results, not the workflow definition alone, as evidence of compatibility. Artifact transfer uses pinned official GitHub Actions and only the self-built public candidate wheel. This is not a formal release.
 
 The committed source tree uses canonical LF for repository text (including Python source). The verifier fixes Git archive line-ending configuration and checks package bytes against the exact committed Git blobs, rather than treating a platform-converted archive as the source of truth. External review records retain their decoded input strings and CRLF display behavior.
+
+Use --human-report --report-language ja (or en, zh-Hans, zh-Hant) to localize fixed section headings. The checker never translates the reviewer-supplied evidence, candidate or machine states. Default English output remains compatible; JSON mode is unchanged.

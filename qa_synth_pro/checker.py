@@ -145,10 +145,22 @@ def display_text(value):
         raise ValueError("human report contains terminal control characters; use JSON mode")
     return value
 
-def human_report(row, original):
+# Only renderer-owned section titles are localized; supplied evidence and
+# machine verdicts stay verbatim. No inference from the manuscript language.
+REPORT_HEADINGS = {
+    "en": ("IMPROVED TRANSLATION", "PROVISIONAL IMPROVED TRANSLATION", " (PARTIAL — not a complete draft)", "OVERALL ASSESSMENT", "MANDATORY CORRECTIONS", "OPTIONAL IMPROVEMENTS", "CLARIFICATION REQUIRED", "REVERIFICATION RESULTS", "DELIVERY READINESS"),
+    "ja": ("改善訳", "暫定改善訳（正式納品保留）", "（部分訳・全文ではありません）", "総合評価", "必須修正", "任意改善", "確認事項", "再検証結果", "納品準備状態"),
+    "zh-Hans": ("改善译文", "暂定改善译文（暂缓正式交付）", "（部分译文，非全文）", "总体评价", "必需修正", "可选改进", "待确认事项", "复核结果", "交付准备状态"),
+    "zh-Hant": ("改善譯文", "暫定改善譯文（暫緩正式交付）", "（部分譯文，非全文）", "整體評估", "必要修正", "選擇性改善", "待確認事項", "複核結果", "交付準備狀態"),
+}
+
+def human_report(row, original, report_language="en"):
     """Render a verified record for a human; never certify semantic accuracy."""
     if original is None:
         raise ValueError("human report requires original input (--input)")
+    if report_language not in REPORT_HEADINGS:
+        raise ValueError("unsupported report language")
+    headings = REPORT_HEADINGS[report_language]
     result = validate(row, original, require_recommendation=True)
     rec = row["recommendation"]
     verdict = result["verdict"]
@@ -162,24 +174,24 @@ def human_report(row, original):
                  if verdict == "HOLD" else "None recorded.")
     if verdict == "HOLD":
         readiness = "HOLD"
-        header = "PROVISIONAL IMPROVED TRANSLATION"
+        header = headings[1]
         draft = row.get("provisional")
         if draft is None:
             translation = "No provisional translation supplied in this record."
             clarification = "No final candidate — clarification required."
         else:
             if draft["scope"] == "PARTIAL":
-                header += " (PARTIAL — not a complete draft)"
+                header += headings[2]
             translation = display_text(draft["text"])
             clarification = "No final candidate — clarification required.\nAssumptions / unresolved scope: " + display_text(draft["assumptions"])
     elif stop:
         readiness = "REVISION REQUIRED"
-        header = "PROVISIONAL IMPROVED TRANSLATION"
+        header = headings[1]
         translation = display_text(base)
         clarification = "No final candidate — human adjudication required."
     else:
         readiness = "READY FOR HUMAN REVIEW"
-        header = "IMPROVED TRANSLATION"
+        header = headings[0]
         translation = display_text(base)
     optional = (display_text(rec["text"]) + "\nNot applied automatically. " + display_text(rec["rationale"])
                 if rec["action"] == "REFINE" and not stop else
@@ -190,12 +202,12 @@ def human_report(row, original):
     # Wording and semantic claims come from the supplied record, not the checker.
     rendered = "\n\n".join([
         header + "\n" + translation,
-        "OVERALL ASSESSMENT\nReported verdict: " + verdict + "\nMeaning: UNVERIFIED; acceptance: PENDING; auto_approve: false",
-        "MANDATORY CORRECTIONS\n" + mandatory + "\nReported evidence (literal anchors matched):\nSource: " + display_text(row["source_quote"]) + "\nDraft: " + display_text(row["target_quote"]) + "\nReason: " + display_text(row["reason"]),
-        "OPTIONAL IMPROVEMENTS\n" + optional,
-        "CLARIFICATION REQUIRED\n" + clarification + ("\n" + display_text(rec["rationale"]) if verdict == "HOLD" else ""),
-        "REVERIFICATION RESULTS\nReported, not independently checked:\n" + display_text(rec["recheck"]),
-        "DELIVERY READINESS\n" + readiness + "\nRecorded risk: " + rec["risk"] + "\nHuman adjudication: " + str(rec["adjudication"]) + "\nNo automatic approval.",
+        headings[3] + "\nReported verdict: " + verdict + "\nMeaning: UNVERIFIED; acceptance: PENDING; auto_approve: false",
+        headings[4] + "\n" + mandatory + "\nReported evidence (literal anchors matched):\nSource: " + display_text(row["source_quote"]) + "\nDraft: " + display_text(row["target_quote"]) + "\nReason: " + display_text(row["reason"]),
+        headings[5] + "\n" + optional,
+        headings[6] + "\n" + clarification + ("\n" + display_text(rec["rationale"]) if verdict == "HOLD" else ""),
+        headings[7] + "\nReported, not independently checked:\n" + display_text(rec["recheck"]),
+        headings[8] + "\n" + readiness + "\nRecorded risk: " + rec["risk"] + "\nHuman adjudication: " + str(rec["adjudication"]) + "\nNo automatic approval.",
     ])
     # Prevent raw terminal control sequences from rendering as commands or
     # overwriting labels. Keep JSON mode available, preserving all raw fields.
@@ -209,14 +221,17 @@ def main(argv=None):
     parser.add_argument("--input",type=Path,help="Original JSON with source, target and context")
     parser.add_argument("--require-recommendation", action="store_true", help="Require the full AI review format")
     parser.add_argument("--human-report", action="store_true", help="Render an input-bound review record as a human review report")
+    parser.add_argument("--report-language", choices=tuple(REPORT_HEADINGS), default="en", help="Human report section headings (default: en); record text and machine states unchanged")
     args = parser.parse_args(argv)
+    if args.report_language != "en" and not args.human_report:
+        parser.error("--report-language requires --human-report")
     try:
         original = load(args.input) if args.input else None
         if args.input and not isinstance(original,dict):
             raise ValueError("invalid original")
         row = load(args.file)
         if args.human_report:
-            report = human_report(row, original)
+            report = human_report(row, original, args.report_language)
             verdict = row["verdict"]  # already validated by human_report
         else:
             report = None

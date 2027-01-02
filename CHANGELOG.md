@@ -1,3 +1,7 @@
+# 2.0.1 · planned release candidate (not yet released)
+
+Visible localized improved/provisional translation heading, single copyable full candidate, preserve long-document layout and explicit partial-output limitation. Optional local human report heading locale; legacy records, statuses and exit codes unchanged. Bilingual self-service guides and prepared release distribution.
+
 # 2.0.1rc4 · development candidate (not released)
 
 Require the full improved translation first in prose mode, including safe provisional text for HOLD. Add a backward-compatible optional HOLD-only provisional object, separate assumptions, partial label, and seven-section human report. No fabricated translation from absent fields; unchanged exact input binding, verdicts, exit codes and approval boundary.

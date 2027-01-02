@@ -147,6 +147,12 @@ def main():
                        run([cli,*cli_args,"--human-report"],cwd=work,env=env,expected=code)]
                 if human[0]!=human[1] or "Meaning: UNVERIFIED" not in human[0].decode("utf-8"):
                     raise RuntimeError(f"Human report mismatch: {name}")
+                if name=="provisional-hold":
+                    localized=[run([py,"-B",source/"check.py",*cli_args,"--human-report","--report-language","ja"],cwd=work,env=env,expected=code),
+                               run([cli,*cli_args,"--human-report","--report-language","ja"],cwd=work,env=env,expected=code)]
+                    if localized[0]!=localized[1] or not localized[0].decode("utf-8").startswith("暫定改善訳（正式納品保留）"):
+                        raise RuntimeError("Localized HOLD report parity mismatch")
+                    print("Localized Japanese HOLD report parity PASS",flush=True)
             print(f"Distribution parity PASS: {name}",flush=True)
         print(f"Clean wheel install and {len(SAMPLES)} sample parity PASS: {commit}",flush=True)
 

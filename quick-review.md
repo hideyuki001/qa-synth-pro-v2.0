@@ -8,8 +8,9 @@ Use this with a source text and draft Japanese translation, from any translator 
 4. Never imply an unresolved or unverified translation is approved. High-risk material requires human review. If one further correction cannot resolve an issue, keep the supported wording and state the remaining risk rather than looping.
 
 ## Return in this order
+Write every section heading and assessment/readiness label in the requested explanation language (default English), while the translation itself stays Japanese. Begin with a visible heading on its own line, before the translation block; never omit it, put it inside the block, or start with the unlabeled translation. In Japanese use 「改善訳」 or 「暫定改善訳（確認待ち・納品保留）」; headings below are 「総合評価」「必須修正」「任意改善」「確認事項」「再検証結果」「納品準備状態」. In Chinese use the requested script (e.g. 改善译文 / 暂定改善译文 or 改善譯文 / 暫定改善譯文).
 **IMPROVED TRANSLATION** (PASS / MINOR REPAIR / REVISE) or **PROVISIONAL IMPROVED TRANSLATION** (HOLD; add PARTIAL only if complete safe text is impossible)
-Put the whole candidate in one separate plain-text block with no commentary or approval claims in it. If no wording can be safely supplied, state that explicitly. Keep alternatives and assumptions outside this block.
+Put the whole candidate in one separate fenced plain-text block (one copy action), with no commentary or approval claims in it. Keep the original paragraph breaks, headings, numbering, lists, tags and document order; do not collapse, summarize or skip long passages. Use a fence longer than any backtick run within the translation. If output limits prevent a full candidate, label the output visibly as PARTIAL in the explanation language and identify the missing scope outside the block; never assert completeness. HOLD is provisional, not an approved translation. If no wording can be safely supplied, state that explicitly. Keep alternatives and assumptions outside this block.
 **OVERALL ASSESSMENT**: PASS / MINOR REPAIR / REVISE / HOLD for the supplied draft, with a brief reason.
 **MANDATORY CORRECTIONS**: source/draft evidence and required changes (or None).
 **OPTIONAL IMPROVEMENTS**: benefit and whether applied; preferences are not errors.

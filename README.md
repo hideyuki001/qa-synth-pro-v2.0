@@ -1,17 +1,17 @@
-# QA Synth Pro · 2.0.1rc4 development candidate
+# QA Synth Pro · 2.0.1 development candidate
 
 **[Start here (English / 日本語)](START-HERE.md)** · [Open current review prompt](quick-review.md) · [Download development candidate ZIP](https://github.com/hideyuki001/qa-synth-pro-v2.0/archive/refs/heads/dot/qa-synth-stable.zip)
 
 [Historical public RC2 ZIP](https://github.com/hideyuki001/qa-synth-pro-v2.0/archive/refs/heads/v2.0.1-rc2.zip) · [Fork](https://github.com/hideyuki001/qa-synth-pro-v2.0/fork)
 
-This is the development branch, not a formal release. The historical RC2 is a different build. To use this candidate in a fork, include non-default branches and switch to dot/qa-synth-stable.
+This is the tested candidate for the planned v2.0.1 release, not a formal release yet. For this candidate, the development ZIP and quick-review prompt above are recommended; the old RC2 is retained only for compatibility/reference. After explicit approval, use the versioned GitHub Release asset rather than a moving branch. The historical RC2 is a different build. To use this candidate in a fork, include non-default branches and switch to dot/qa-synth-stable.
 
 [Japanese guide](README.ja.md) · [Checklist](review.md) · [Record format](FORMAT.md) · [Migration](CHANGELOG.md)
 
 Check short English or Chinese → Japanese translations with a human reviewer. Optional local software compares a review record to your input and checks the quoted passages. It does not generate translations or decide whether a repair is correct.
 
 ## Quick start: Review and improve
-For anyone who needs to check Japanese translations (including non-Japanese-speaking users), open [quick-review.md](quick-review.md) in [Raw form](https://raw.githubusercontent.com/hideyuki001/qa-synth-pro-v2.0/dot/qa-synth-stable/quick-review.md), give the prompt to an approved AI you already use, and paste the original and draft together. Context is optional. The AI returns the entire copyable Japanese candidate **first**, then assessment, mandatory fixes, optional suggestions, clarification, recheck and delivery readiness. On HOLD it supplies a safe full provisional translation where possible, or clearly identified partial text; no approval is implied. No JSON or programming is needed. Use the same chat for future reviews; no paid API is required by this prompt. The host, not this repository, supplies semantic evaluation. Never send confidential content to an unapproved AI. A HOLD has no finalized candidate.
+For anyone who needs to check Japanese translations (including non-Japanese-speaking users), open [quick-review.md](quick-review.md) in [Raw form](https://raw.githubusercontent.com/hideyuki001/qa-synth-pro-v2.0/dot/qa-synth-stable/quick-review.md), give the prompt to an approved AI you already use, and paste the original and draft together. Context is optional. The AI returns a visible localized “Improved translation” (or “Provisional improved translation”) heading, then the entire copyable Japanese candidate **first**, then assessment, mandatory fixes, optional suggestions, clarification, recheck and delivery readiness. On HOLD it supplies a safe full provisional translation where possible, or clearly identified partial text; no approval is implied. No JSON or programming is needed. Use the same chat for future reviews; no paid API is required by this prompt. The host, not this repository, supplies semantic evaluation. Never send confidential content to an unapproved AI. A HOLD has no finalized candidate.
 
 Example input (invented):
 
