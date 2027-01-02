@@ -1,0 +1,23 @@
+{
+  "source": "If the pump stops, it must be inspected before restarting the controller.",
+  "target": "ポンプが停止した場合、コントローラを点検して再起動できます。",
+  "context": "The referent of it is not specified.",
+  "verdict": "HOLD",
+  "source_quote": "it must be inspected",
+  "target_quote": "コントローラを点検",
+  "reason": "Obligation and timing changed; the referent is unresolved. Does it mean the pump or the controller?",
+  "repair": "",
+  "recommendation": {
+    "action": "CLARIFY",
+    "text": "",
+    "rationale": "Confirm the referent.",
+    "recheck": "Restored obligation and timing, without resolving the referent.",
+    "risk": "HIGH",
+    "adjudication": true
+  },
+  "provisional": {
+    "scope": "FULL",
+    "text": "ポンプが停止した場合、コントローラを再起動する前に、その対象を点検しなければならない。",
+    "assumptions": "The referent is deliberately left unresolved; confirm the intended component."
+  }
+}

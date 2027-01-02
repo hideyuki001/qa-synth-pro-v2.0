@@ -20,7 +20,7 @@ Each case demonstrates how the **5-axis evaluation** and optional resonance are 
 - Neural alignment (SVO mapping) intact  
 - Simulated score: BLEU ≈ 95 / ROUGE-L ≈ 0.92 / **Rating: S**
 
-[Read the full review](../examples/en-ja_review.md)
+[Read the full review](en-ja_review.md)
 
 ---
 
@@ -39,7 +39,7 @@ Each case demonstrates how the **5-axis evaluation** and optional resonance are 
 - Neural Alignment: Verb-object mapping (检查 → 確認する) preserved  
 - Simulated score: BLEU ≈ 93 / ROUGE-L ≈ 0.90 / **Rating: S**
 
-[Read the full review](../examples/cn-ja_review.md)
+[Read the full review](cn-ja_review.md)
 
 ---
 
@@ -59,7 +59,7 @@ Each case demonstrates how the **5-axis evaluation** and optional resonance are 
 - Resonance: Natural cadence, stylistic appeal  
 - Simulated score: BLEU ≈ 91 / ROUGE-L ≈ 0.89 / **Rating: A**
 
-[Read the full review](../examples/en-fr_review.md)
+[Read the full review](en-fr_review.md)
 
 ---
 

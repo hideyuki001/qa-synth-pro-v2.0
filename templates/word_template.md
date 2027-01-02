@@ -23,10 +23,9 @@ Copy this worksheet into Word. Duplicate it for each translation. Quote the rele
 
 [Enter the revised translation and explain any changes.]
 
-## Illustrative scores only
+## Decision
 
-These are manual estimates, not measured metrics.
-
-- Simulated BLEU ___ / 100
-- Simulated ROUGE-L ___ / 1.00
-- Overall rating S / A / B
+- Verdict — OK / ERROR / HOLD
+- Evidence —
+- Question if unresolved —
+- Reviewer —

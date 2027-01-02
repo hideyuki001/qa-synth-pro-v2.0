@@ -1,0 +1,18 @@
+{
+  "source": "Close it.",
+  "target": "タブを閉じます。",
+  "context": "画面不明",
+  "source_quote": "it",
+  "target_quote": "タブ",
+  "reason": "The object is unclear. Should the user close a tab or a window?",
+  "verdict": "HOLD",
+  "repair": "",
+  "recommendation": {
+    "action": "CLARIFY",
+    "text": "",
+    "rationale": "Check the screen identifier and name the window if that is the intended object.",
+    "recheck": "The action matches. The object still needs confirmation.",
+    "risk": "MEDIUM",
+    "adjudication": true
+  }
+}

@@ -1,0 +1,5 @@
+# Scope
+One small UTF-8 record per run. No network or automatic approval. Matching checks decoded strings without normalization. Substrings can be ambiguous. Questions can be meaningless despite punctuation. Standalone operators and icons are allowed as repairs. Reasons still need letters or digits. Three ASCII dots alone are reserved as a placeholder. Very short questions may be rejected. The placeholder list is finite. Change detection uses NFC and filters control and format characters. Joiner-only changes in emoji may be missed. Keep the original and review manually if flagged. Files are read into memory. Restrict input to trusted small documents. Do not treat external AI as a secure processor by default.
+No human timing study, cross-model guarantee or production accuracy claim.
+
+The optional provisional scope (FULL/PARTIAL) is a reviewer's claim, not a machine proof of completeness or accuracy. The checker cannot produce wording from absent records. HOLD remains pending clarification.

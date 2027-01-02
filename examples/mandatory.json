@@ -1,0 +1,18 @@
+{
+  "source": "Save the draft only after approval.",
+  "target": "承認前に下書きを保存してください。",
+  "context": "",
+  "verdict": "ERROR",
+  "source_quote": "only after approval",
+  "target_quote": "承認前",
+  "reason": "The draft says before approval. The source allows saving only after approval.",
+  "repair": "承認後にのみ下書きを保存してください。",
+  "recommendation": {
+    "action": "KEEP",
+    "text": "",
+    "rationale": "Keep the correction because it explicitly restricts saving to the period after approval.",
+    "recheck": "Checked the order of events and the restriction expressed by “only”.",
+    "risk": "LOW",
+    "adjudication": false
+  }
+}

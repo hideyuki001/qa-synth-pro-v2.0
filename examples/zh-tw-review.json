@@ -1,0 +1,18 @@
+{
+  "source": "除非取得書面同意，供應商不得將測試資料提供給第三方。",
+  "target": "供給業者は、同意を得れば試験データを第三者に提供できる。",
+  "context": "Traditional Chinese, compliance policy",
+  "verdict": "ERROR",
+  "source_quote": "書面同意",
+  "target_quote": "同意",
+  "reason": "Written consent is required, not merely consent; the Japanese omits the written form.",
+  "repair": "書面による同意を得ない限り、供給業者は試験データを第三者に提供してはならない。",
+  "recommendation": {
+    "action": "KEEP",
+    "text": "",
+    "rationale": "The repair preserves the prohibition and its exception.",
+    "recheck": "The exception, written consent, supplier, third party and test data are retained.",
+    "risk": "MEDIUM",
+    "adjudication": true
+  }
+}

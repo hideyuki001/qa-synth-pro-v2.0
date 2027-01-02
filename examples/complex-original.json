@@ -1,0 +1,5 @@
+{
+  "source": "The controller may restart only after the operator has confirmed both sensors. It must not bypass the interlock.",
+  "target": "コントローラーは、オペレーターがいずれかのセンサーを確認した後に再起動できる。インターロックを解除してもよい。",
+  "context": "Industrial software manual"
+}
