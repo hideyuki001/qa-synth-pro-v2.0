@@ -39,3 +39,7 @@ Run the source regression suite with `python3 -B -m unittest discover -s tests`.
 ## Human-readable report
 
 Add `--human-report` to an input-bound nine-field record check. No host is contacted; the existing verdict/exit codes apply. The report preserves the mandatory repair or original and separates optional suggestions. A missing original, invalid record, or missing recommendation is rejected. High-risk or disputed records have no final candidate. Raw terminal control characters (including carriage returns) are refused by the human reporter; use JSON mode to retain the record unchanged. Human-readable reports are written as UTF-8 when redirected; open the saved text with a UTF-8 editor. JSON remains the default for automation. For an input-and-draft-only workflow use [quick-review.md](quick-review.md) in an approved host instead.
+
+## Verify a committed candidate distribution
+
+From a Git checkout, run `python tools/verify_distribution.py`. The script archives the exact HEAD, runs the source tests from the extracted ZIP, builds one portable wheel using already-installed build tools, installs it in a new virtual environment without a network index, and compares the source and installed entry points. It fails explicitly if the required local build tools or Python environment are missing. Do not infer support for an untested OS or Python version from the package filename. The no-install source route remains available.

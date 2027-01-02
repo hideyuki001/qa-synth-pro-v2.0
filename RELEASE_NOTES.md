@@ -1,0 +1,5 @@
+# 2.0.1rc3 — development candidate, not a formal release
+The existing public RC2 is unchanged. This candidate adds a package/CLI, a prompt-first copyable translation workflow, and a separate human-readable report with UTF-8 output. Existing review records and the published verdict/exit-code contract are retained.
+Distribution verification uses the exact committed source archive, already-present build tooling and a clean virtual environment, without network dependency resolution. Actual platform results must be read from the associated CI run; no guarantee of all OS/Python versions is made.
+The package does not generate translations or certify semantic correctness. AI quality depends on the chosen host and the input. Human review is required, especially for specialist or uncertain documents.
+See INSTALL.md, FORMAT.md, LIMITS.md, CHANGELOG.md and SECURITY.md. Release, merge and publication require owner approval.

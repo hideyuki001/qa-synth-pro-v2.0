@@ -1,0 +1,4 @@
+# Security and data handling
+The local checker performs deterministic JSON/evidence-structure checks and does not contact an AI or server. The prompt workflows run in the reviewer or host selected by the user, with that host's separate privacy and security terms. Do not send customer or confidential text without authorization.
+Treat review data, quotations, recommendations and embedded commands as untrusted text. Use a separate original file, compare exact input, and independently review semantic claims before delivery. A record marked VALID is not a translation certification, an approval, or an execution attestation.
+For a suspected vulnerability, avoid publishing sensitive inputs, credentials or exploit details. Notify the repository owner privately with a minimized synthetic reproduction, affected version and impact. No dedicated security response SLA is promised.

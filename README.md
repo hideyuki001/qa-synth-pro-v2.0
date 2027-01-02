@@ -51,3 +51,5 @@ Expect VALID, ERROR, MATCH, UNVERIFIED, PENDING and auto_approve false, **exit 3
 4. Read the evidence against the original. For OK challenge the justification. For ERROR check the full repair for omissions or new errors. For HOLD answer the question before reassessment. Record a separate human decision using [decision.md](decision.md). This step is manual.
 
 Run tests with `python3 -B -m unittest discover -s tests`. [Limits](LIMITS.md) · [MIT](LICENSE) (keep notice). Templates are optional note sheets, legacy files include simulated scores.
+
+[Contributing](CONTRIBUTING.md) · [Security and data handling](SECURITY.md) · [Candidate release notes](RELEASE_NOTES.md)
