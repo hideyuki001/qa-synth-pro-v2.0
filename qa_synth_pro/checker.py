@@ -187,5 +187,12 @@ def main(argv=None):
         message = str(error) if type(error) is ValueError else "invalid file or JSON"
         print(json.dumps(dict(record="INVALID",auto_approve=False,error=message)))
         return 1
-    print(report if report is not None else json.dumps(result))
+    if report is not None:
+        # Japanese reports must remain copyable when stdout is redirected to
+        # a legacy Windows code page. JSON mode already emits ASCII escapes.
+        if hasattr(sys.stdout, "reconfigure"):
+            sys.stdout.reconfigure(encoding="utf-8")
+        print(report)
+    else:
+        print(json.dumps(result))
     return 2 if verdict == "HOLD" else 3

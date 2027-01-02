@@ -1,5 +1,5 @@
 """Output routing and approval boundaries, not translation-quality claims."""
-import json, subprocess, sys, tempfile, unittest
+import json, os, subprocess, sys, tempfile, unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
@@ -33,3 +33,12 @@ class HumanReport(unittest.TestCase):
         r,o=example('keep');r['reason']='Evidence \x1b[2J text';
         with self.assertRaisesRegex(ValueError,'terminal control'):
             human_report(r,o)
+
+    def test_report_utf8_under_legacy_stdout_encoding(self):
+        r,o=example('refine')
+        with tempfile.TemporaryDirectory() as d:
+            a=Path(d)/'record.json';b=Path(d)/'original.json';a.write_text(json.dumps(r));b.write_text(json.dumps(o));env=dict(os.environ,PYTHONIOENCODING='cp1252:strict')
+            result=subprocess.run([sys.executable,'-B',str(ROOT/'check.py'),str(a),'--input',str(b),'--human-report'],env=env,capture_output=True)
+            self.assertEqual(result.returncode,3)
+            self.assertIn(r['target'],result.stdout.decode('utf-8'))
+            self.assertNotIn(b'Traceback',result.stderr)
