@@ -36,7 +36,17 @@ jobs:
           set -eu
           "$PYTHON_EXE" --version
           "$PYTHON_EXE" -B -m unittest discover -s tests -v
-      - name: Verify committed source ZIP and offline wheel install
+      - name: Verify exact source ZIP (no wheel build tools required)
+        if: matrix.os != 'ubuntu-latest'
+        shell: bash
+        working-directory: source
+        env:
+          PYTHON_EXE: ${{ matrix.python }}
+        run: |
+          set -eu
+          "$PYTHON_EXE" -B tools/verify_distribution.py --source-only
+      - name: Build portable wheel and verify clean offline installation (Linux)
+        if: matrix.os == 'ubuntu-latest'
         shell: bash
         working-directory: source
         env:
