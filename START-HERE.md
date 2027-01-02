@@ -50,4 +50,4 @@
 - Confidential work? Only use an AI approved for that content. / 機密原稿は許可されたAI環境のみ。
 - No AI access? The optional offline CLI checks existing review records; it does **not** generate translations. See [INSTALL.md](INSTALL.md) and [FORMAT.md](FORMAT.md) only if needed.
 
-[日本語ガイド](README.ja.md) · [English documentation](README.md) · [Known limits](LIMITS.md)
+[日本語ガイド](README.ja.md) · [English documentation](README.md) · [中文指南](README.zh.md) · [AI agent guide](AGENT-QUICKSTART.md) · [Known limits](LIMITS.md)

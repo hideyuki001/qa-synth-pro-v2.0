@@ -1,16 +1,52 @@
 # QA Synth Pro · v2.0.1
 
-**[Download START.txt — no installation](https://github.com/hideyuki001/qa-synth-pro-v2.0/releases/download/v2.0.1/QA-Synth-Pro-START.txt)** · **[Full release ZIP](https://github.com/hideyuki001/qa-synth-pro-v2.0/releases/download/v2.0.1/QA-Synth-Pro-v2.0.1.zip)** · [Official Release](https://github.com/hideyuki001/qa-synth-pro-v2.0/releases/tag/v2.0.1)
+**v2.0.1 is the recommended official release, published January 2, 2027.** QA Synth Pro helps review English or Chinese → Japanese translations. The AI host performs language QA; the optional local checker verifies record structure and literal evidence, not meaning or delivery approval.
 
-[Start here (English / 日本語)](START-HERE.md) · [日本語ガイド](README.ja.md) · [Versioned prompt (Raw)](https://raw.githubusercontent.com/hideyuki001/qa-synth-pro-v2.0/v2.0.1/quick-review.md)
+[English](README.md) · [日本語](README.ja.md) · [中文（简体 / 繁體提示）](README.zh.md) · [Official release](https://github.com/hideyuki001/qa-synth-pro-v2.0/releases/tag/v2.0.1)
 
-**v2.0.1 is the current recommended official release, published January 2, 2027.** To review a translation, download START.txt, replace the two source/draft fields and send the whole text to an approved AI in one message. No Python, JSON or separate API is required. The ZIP adds guides, examples and an optional local record checker. For repeatable results use the versioned release assets, not a moving development branch.
+## Choose how to use it
+
+| Method | Best for | What to do |
+| --- | --- | --- |
+| **1. [Quick Start TXT](https://github.com/hideyuki001/qa-synth-pro-v2.0/releases/download/v2.0.1/QA-Synth-Pro-START.txt)** | Translators, buyers and anyone reviewing Japanese | Download, replace the source and draft placeholders, and send the full text to an approved AI. No installation, Python or JSON needed. |
+| **2. [Download ZIP](https://github.com/hideyuki001/qa-synth-pro-v2.0/releases/download/v2.0.1/QA-Synth-Pro-v2.0.1.zip)** | Users who want guides, examples and the complete kit | Extract the ZIP; open START-HERE.md and QA-Synth-Pro-START.txt. Prompt workflow needs no installation. Python is optional for the offline checker only. |
+| **3. [Git Clone](#git-clone-developers-researchers-and-ai-agents)** | Developers, researchers and AI agents | Clone the fixed v2.0.1 tag, run the sample and regression tests. |
+| **4. [Fork](https://github.com/hideyuki001/qa-synth-pro-v2.0/fork)** | Customization, integration and collaboration | Create your own fork (GitHub account required); work in a separate branch. See the [fork guide](#fork-and-customize). |
+
+[Versioned prompt (Raw)](https://raw.githubusercontent.com/hideyuki001/qa-synth-pro-v2.0/v2.0.1/quick-review.md) · [Step-by-step usage](START-HERE.md) · [AI agent guide](AGENT-QUICKSTART.md)
 
 The [older RC2 preview](https://github.com/hideyuki001/qa-synth-pro-v2.0/archive/refs/heads/v2.0.1-rc2.zip) is kept for historical reference. The released v2.0.1 tag and binaries are preserved unchanged; some files inside the original ZIP may describe their pre-release preparation status. The release is official, and this online guide supersedes those historical status labels.
 
 [Japanese guide](README.ja.md) · [Checklist](review.md) · [Record format](FORMAT.md) · [Migration](CHANGELOG.md)
 
 Check short English or Chinese → Japanese translations with a human reviewer. Optional local software compares a review record to your input and checks the quoted passages. It does not generate translations or decide whether a repair is correct.
+
+## Git Clone (developers, researchers and AI agents)
+
+To reproduce the released software rather than a moving branch:
+
+~~~sh
+git clone --depth 1 --branch v2.0.1 https://github.com/hideyuki001/qa-synth-pro-v2.0.git
+cd qa-synth-pro-v2.0
+python3 -B -m unittest discover -s tests -v
+python3 check.py examples/start.json --input examples/input.json
+~~~
+
+Expected: 69 tests pass on supported Python 3.10+; sample returns exit **3** (valid record awaiting human review), with record=VALID, input=MATCH, meaning=UNVERIFIED, acceptance=PENDING and auto_approve=false. On Windows replace python3 with py -3. No runtime libraries beyond Python. Optional offline wheel instructions: [INSTALL.md](INSTALL.md). The released clone does not require checkout of the development branch; detached HEAD at the tag is expected.
+
+## Fork and customize
+
+1. Open [Fork](https://github.com/hideyuki001/qa-synth-pro-v2.0/fork) while signed in to your GitHub account, and create your own fork in an eligible namespace. Do not modify the upstream repository or released tag.
+2. Clone your fork from its Code > HTTPS URL. To start from the exact public release, fetch the upstream tag and create a new local branch:
+
+   ~~~sh
+   git remote add upstream https://github.com/hideyuki001/qa-synth-pro-v2.0.git
+   git fetch upstream tag v2.0.1
+   git switch -c my-qa-extension v2.0.1
+   python3 -B -m unittest discover -s tests -v
+   ~~~
+
+3. Edit your fork only, retain the [MIT license](LICENSE), review [CONTRIBUTING](CONTRIBUTING.md) and [AGENTS](AGENTS.md), and use original synthetic material for comparisons. Submit changes through a pull request only when appropriate. The original release stays fixed. Creating a fork requires permission and a qualified destination; simply viewing this guide does not create one.
 
 ## Quick start: Review and improve
 For anyone who needs to check Japanese translations (including non-Japanese-speaking users), open [START.txt](https://github.com/hideyuki001/qa-synth-pro-v2.0/releases/download/v2.0.1/QA-Synth-Pro-START.txt) (recommended) or the [v2.0.1 prompt in Raw form](https://raw.githubusercontent.com/hideyuki001/qa-synth-pro-v2.0/v2.0.1/quick-review.md), provide it to an approved AI you already use, and include the original and draft together. Context is optional. The AI returns a visible localized “Improved translation” (or “Provisional improved translation”) heading, then the entire copyable Japanese candidate **first**, then assessment, mandatory fixes, optional suggestions, clarification, recheck and delivery readiness. On HOLD it supplies a safe full provisional translation where possible, or clearly identified partial text; no approval is implied. No JSON or programming is needed. Use the same chat for future reviews; no paid API is required by this prompt. The host, not this repository, supplies semantic evaluation. Never send confidential content to an unapproved AI. A HOLD has no finalized candidate.

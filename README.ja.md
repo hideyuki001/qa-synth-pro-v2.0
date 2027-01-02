@@ -2,7 +2,7 @@
 
 **[すぐ使えるSTART.txt](https://github.com/hideyuki001/qa-synth-pro-v2.0/releases/download/v2.0.1/QA-Synth-Pro-START.txt)** · **[正式版ZIP](https://github.com/hideyuki001/qa-synth-pro-v2.0/releases/download/v2.0.1/QA-Synth-Pro-v2.0.1.zip)** · [正式リリース](https://github.com/hideyuki001/qa-synth-pro-v2.0/releases/tag/v2.0.1)
 
-[まずここから（日本語 / English）](START-HERE.md) · [英語ガイド](README.md) · [v2.0.1プロンプト（Raw）](https://raw.githubusercontent.com/hideyuki001/qa-synth-pro-v2.0/v2.0.1/quick-review.md)
+[まずここから（日本語 / English）](START-HERE.md) · [英語ガイド](README.md) · [中文指南](README.zh.md) · [v2.0.1プロンプト（Raw）](https://raw.githubusercontent.com/hideyuki001/qa-synth-pro-v2.0/v2.0.1/quick-review.md)
 
 **2027年1月2日公開のv2.0.1が推奨版です。** START.txtを開き、原文と訳文の2箇所を置き換えて、利用許可のあるAIに全文を1回送信します。Python・JSON・個別の有料APIは不要です。ZIPにはガイド、サンプル、任意のローカル検査ツールを収録しています。再現できるよう開発ブランチではなくバージョン固定の配布物を使用してください。
 
@@ -11,6 +11,15 @@
 [English](README.md) · [変更点](CHANGELOG.md) · [限界](LIMITS.md)
 
 英日・中日の短文をレビューし、根拠を残すためのキットです。人または使用を許可したAIが翻訳を評価します。付属のPythonは引用と形式、元入力との一致を確認します。意味の正しさや納品可否は人が判断します。
+
+## 4つの利用方法
+
+1. **[Quick Start TXT](https://github.com/hideyuki001/qa-synth-pro-v2.0/releases/download/v2.0.1/QA-Synth-Pro-START.txt)**：一般利用者・翻訳者向け。原文と訳文を置換してAIに1回送信。
+2. **[正式版ZIP](https://github.com/hideyuki001/qa-synth-pro-v2.0/releases/download/v2.0.1/QA-Synth-Pro-v2.0.1.zip)**：ガイド・例・任意検査器付き。AI用プロンプトはインストール不要。
+3. **[Git Clone](README.md#git-clone-developers-researchers-and-ai-agents)**：開発者・研究者・AIエージェント向け。正式タグを取得し、テストとサンプルで確認。Windowsの場合はpython3をpy -3に置換。
+4. **[Fork](https://github.com/hideyuki001/qa-synth-pro-v2.0/fork)**：独自改善・統合希望者向け。自分のForkで作業し、原本を変更しない。[手順](README.md#fork-and-customize)。
+
+[AIエージェント向け取得・検証ガイド](AGENT-QUICKSTART.md)。
 
 ## AIで評価する
 [START.txt](https://github.com/hideyuki001/qa-synth-pro-v2.0/releases/download/v2.0.1/QA-Synth-Pro-START.txt) を使うか、[正式版quick-review.md（Raw）](https://raw.githubusercontent.com/hideyuki001/qa-synth-pro-v2.0/v2.0.1/quick-review.md) の全文と原文・訳文を利用許可のあるAIへ渡すだけです。評価の説明は標準で英語、日本語など希望言語を指定できます。文脈は任意です。Python・JSONは不要です。通常の回答では、**初回回答の先頭に「改善訳」または「暫定改善訳（確認待ち・納品保留）」の見出しとコピー可能な改善訳全文**を独立して表示します。原訳が最適ならその全文をそのまま表示し、HOLDでも安全に可能な暫定改善訳全文を提示します。完全な暫定訳が不可能ならPARTIALとして確定可能な部分のみ示し、仮定・曖昧性・確認事項は訳文の外へ分離します。納品判定は保留のままです。正訳でも具体的な利点があれば全文の別案を提示します。原訳が最適なら推奨表現と維持する理由を、不明点があれば暫定訳と確認方法を示します。必須の訂正と任意の変更は別です。
