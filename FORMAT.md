@@ -1,4 +1,4 @@
-# JSON mode · backward-compatible candidate
+# JSON mode · v2.0.1 (backward compatible)
 Write explanations in English unless another language is requested. Keep quotations verbatim and proposed translations in Japanese.
 
 Return one JSON object without markdown. These nine fields are required for new reviews.

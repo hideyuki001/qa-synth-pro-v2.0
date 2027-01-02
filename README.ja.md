@@ -1,18 +1,19 @@
-# QA Synth Pro · 2.0.1 開発候補
+# QA Synth Pro · v2.0.1 正式公開版
 
-評価の説明は標準で英語です。日本語で受け取る場合は「判定理由・改善理由・再確認結果は日本語で回答してください」と添えてください。
-**[まずここから（日本語 / English）](START-HERE.md)** · [現開発版プロンプト](quick-review.md) · [現開発版ZIP](https://github.com/hideyuki001/qa-synth-pro-v2.0/archive/refs/heads/dot/qa-synth-stable.zip)
+**[すぐ使えるSTART.txt](https://github.com/hideyuki001/qa-synth-pro-v2.0/releases/download/v2.0.1/QA-Synth-Pro-START.txt)** · **[正式版ZIP](https://github.com/hideyuki001/qa-synth-pro-v2.0/releases/download/v2.0.1/QA-Synth-Pro-v2.0.1.zip)** · [正式リリース](https://github.com/hideyuki001/qa-synth-pro-v2.0/releases/tag/v2.0.1)
 
-[旧公開RC2 ZIP](https://github.com/hideyuki001/qa-synth-pro-v2.0/archive/refs/heads/v2.0.1-rc2.zip) · [Fork](https://github.com/hideyuki001/qa-synth-pro-v2.0/fork)
+[まずここから（日本語 / English）](START-HERE.md) · [英語ガイド](README.md) · [v2.0.1プロンプト（Raw）](https://raw.githubusercontent.com/hideyuki001/qa-synth-pro-v2.0/v2.0.1/quick-review.md)
 
-RC2は旧公開試験版です。この開発候補は正式版v2.0.1の予定版で、正式リリース前です。現在は現開発版ZIPとquick-reviewを推奨し、旧RC2は互換性・参照用です。正式承認後はバージョン付きReleaseの配布物を使用してください。Forkで試す場合は既定ブランチだけをコピーする設定を外し、dot/qa-synth-stable を選んでください。
+**2027年1月2日公開のv2.0.1が推奨版です。** START.txtを開き、原文と訳文の2箇所を置き換えて、利用許可のあるAIに全文を1回送信します。Python・JSON・個別の有料APIは不要です。ZIPにはガイド、サンプル、任意のローカル検査ツールを収録しています。再現できるよう開発ブランチではなくバージョン固定の配布物を使用してください。
+
+旧公開[RC2 ZIP](https://github.com/hideyuki001/qa-synth-pro-v2.0/archive/refs/heads/v2.0.1-rc2.zip)は歴史的資料・互換性参照用です。正式タグ・公開ファイルを保全するため、元のZIP内にはリリース前の表記が残ることがあります。正式公開状態と最新の利用案内はこのオンラインガイドを参照してください。
 
 [English](README.md) · [変更点](CHANGELOG.md) · [限界](LIMITS.md)
 
 英日・中日の短文をレビューし、根拠を残すためのキットです。人または使用を許可したAIが翻訳を評価します。付属のPythonは引用と形式、元入力との一致を確認します。意味の正しさや納品可否は人が判断します。
 
 ## AIで評価する
-[quick-review.md](quick-review.md) の全文を利用許可のあるAIへ渡し、原文・訳文を送信するだけです。文脈は任意です。Python・JSONは不要です。通常の回答では、**初回回答の先頭に「改善訳」または「暫定改善訳（確認待ち・納品保留）」の見出しとコピー可能な改善訳全文**を独立して表示します。原訳が最適ならその全文をそのまま表示し、HOLDでも安全に可能な暫定改善訳全文を提示します。完全な暫定訳が不可能ならPARTIALとして確定可能な部分のみ示し、仮定・曖昧性・確認事項は訳文の外へ分離します。納品判定は保留のままです。正訳でも具体的な利点があれば全文の別案を提示します。原訳が最適なら推奨表現と維持する理由を、不明点があれば暫定訳と確認方法を示します。必須の訂正と任意の変更は別です。
+[START.txt](https://github.com/hideyuki001/qa-synth-pro-v2.0/releases/download/v2.0.1/QA-Synth-Pro-START.txt) を使うか、[正式版quick-review.md（Raw）](https://raw.githubusercontent.com/hideyuki001/qa-synth-pro-v2.0/v2.0.1/quick-review.md) の全文と原文・訳文を利用許可のあるAIへ渡すだけです。評価の説明は標準で英語、日本語など希望言語を指定できます。文脈は任意です。Python・JSONは不要です。通常の回答では、**初回回答の先頭に「改善訳」または「暫定改善訳（確認待ち・納品保留）」の見出しとコピー可能な改善訳全文**を独立して表示します。原訳が最適ならその全文をそのまま表示し、HOLDでも安全に可能な暫定改善訳全文を提示します。完全な暫定訳が不可能ならPARTIALとして確定可能な部分のみ示し、仮定・曖昧性・確認事項は訳文の外へ分離します。納品判定は保留のままです。正訳でも具体的な利点があれば全文の別案を提示します。原訳が最適なら推奨表現と維持する理由を、不明点があれば暫定訳と確認方法を示します。必須の訂正と任意の変更は別です。
 
 例（正訳への任意改善）  
 原訳「詳細を表示するためには、ボタンをクリックしてください。」  

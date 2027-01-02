@@ -1,12 +1,12 @@
 # QA Synth Pro — Start here / はじめに
 
-**Check an English or Chinese → Japanese translation with an AI you already use. No programming, JSON, Python or separate paid API needed.** This is a development candidate, not a formal release. The AI host performs the language review; this package cannot guarantee translation accuracy.
+**Check an English or Chinese → Japanese translation with an AI you already use. No programming, JSON, Python or separate paid API needed.** **[v2.0.1 is the official recommended release](https://github.com/hideyuki001/qa-synth-pro-v2.0/releases/tag/v2.0.1).** Published January 2, 2027. The AI host performs the language review; this package cannot guarantee translation accuracy.
 
 ## 使い方（日本語）
 
-試用キットに **QA-Synth-Pro-START.txt** が入っている場合は、そのファイルを開き、原文・訳文の2箇所を置き換えて全文をAIに1回送信するだけです。文脈は任意。以下はGitHubのソースZIPだけを取得した場合の手順です。
+**[正式版QA-Synth-Pro-START.txtをダウンロード](https://github.com/hideyuki001/qa-synth-pro-v2.0/releases/download/v2.0.1/QA-Synth-Pro-START.txt)** し、ファイルを開き、原文・訳文の2箇所を置き換えて全文をAIに1回送信するだけです。文脈は任意。文書・サンプル付きの[正式版ZIP](https://github.com/hideyuki001/qa-synth-pro-v2.0/releases/download/v2.0.1/QA-Synth-Pro-v2.0.1.zip)も利用できます。以下は単独プロンプトを直接コピーする場合の手順です。
 
-1. [quick-review.md](quick-review.md) をテキストとして開き、全文を利用許可のあるAIの新規チャットの入力欄に貼り付けます（まだ送信しません）。[ブラウザで直接開く（Raw）](https://raw.githubusercontent.com/hideyuki001/qa-synth-pro-v2.0/dot/qa-synth-stable/quick-review.md)。
+1. [quick-review.md (v2.0.1)](https://github.com/hideyuki001/qa-synth-pro-v2.0/blob/v2.0.1/quick-review.md) をテキストとして開き、全文を利用許可のあるAIの新規チャットの入力欄に貼り付けます（まだ送信しません）。[ブラウザで直接開く（Raw）](https://raw.githubusercontent.com/hideyuki001/qa-synth-pro-v2.0/v2.0.1/quick-review.md)。
 2. その下に、原文と訳文を次の形式で追記し、まとめて1回送信します。文脈・指定用語はある場合のみ、入力してください。
 
 ```text
@@ -33,13 +33,15 @@
 
 ## Quick start (English)
 
-If your trial kit includes **QA-Synth-Pro-START.txt**, open it, replace the source and draft placeholders and send its entire contents once. Context is optional. Otherwise use the following steps.
+**[Download the official QA-Synth-Pro-START.txt](https://github.com/hideyuki001/qa-synth-pro-v2.0/releases/download/v2.0.1/QA-Synth-Pro-START.txt)**, open it, replace the source and draft placeholders and send its entire contents once. Context is optional. [Full release ZIP](https://github.com/hideyuki001/qa-synth-pro-v2.0/releases/download/v2.0.1/QA-Synth-Pro-v2.0.1.zip) includes documentation and examples. Alternatively use the following steps.
 
-1. Copy the complete [quick-review.md](quick-review.md) ([raw text](https://raw.githubusercontent.com/hideyuki001/qa-synth-pro-v2.0/dot/qa-synth-stable/quick-review.md)) into the composer of a new chat in an authorized AI host (do not send yet).
+1. Copy the complete [quick-review.md (v2.0.1)](https://github.com/hideyuki001/qa-synth-pro-v2.0/blob/v2.0.1/quick-review.md) ([raw text](https://raw.githubusercontent.com/hideyuki001/qa-synth-pro-v2.0/v2.0.1/quick-review.md)) into the composer of a new chat in an authorized AI host (do not send yet).
 2. Append the English/Chinese source and Japanese draft below the prompt, and send the combined message once. Context and terminology are optional. Explanations default to English; Japanese is produced for the candidate.
 3. Copy the entire fenced text below the visible localized Improved translation (or Provisional improved translation) heading. Review required corrections, uncertainty and recheck results. Assessment describes the original draft; readiness describes the proposed candidate. REVISE and READY FOR HUMAN REVIEW can coexist. HOLD is provisional, not delivery approval. Send only the next source/draft pair in the same chat.
 
 [Another practice example / 別の練習例](examples/first-review.md). First smoke test: use the example above; expect the candidate to preserve “only after approval,” not “before approval.”
+
+> The released tag and files are preserved exactly. If the bundled guide still labels v2.0.1 as a candidate, that reflects preparation before release. Use this online guide for release status. / 正式タグと配布ファイルを固定しているため、ZIP内の旧表記は公開前の履歴です。正式公開の状態はこのガイドを参照してください。
 
 ## If something does not work / 困ったとき
 

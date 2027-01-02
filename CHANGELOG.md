@@ -1,12 +1,14 @@
-# 2.0.1 · planned release candidate (not yet released)
+# 2.0.1 · official release · 2027-01-02
+
+[Versioned release and download assets](https://github.com/hideyuki001/qa-synth-pro-v2.0/releases/tag/v2.0.1). The default-branch documentation was corrected after publication; the v2.0.1 tag and release assets were not changed.
 
 Visible localized improved/provisional translation heading, single copyable full candidate, preserve long-document layout and explicit partial-output limitation. Optional local human report heading locale; legacy records, statuses and exit codes unchanged. Bilingual self-service guides and prepared release distribution.
 
-# 2.0.1rc4 · development candidate (not released)
+# 2.0.1rc4 · historical development checkpoint (superseded by v2.0.1)
 
 Require the full improved translation first in prose mode, including safe provisional text for HOLD. Add a backward-compatible optional HOLD-only provisional object, separate assumptions, partial label, and seven-section human report. No fabricated translation from absent fields; unchanged exact input binding, verdicts, exit codes and approval boundary.
 
-# 2.0.1rc3 · development candidate (not released)
+# 2.0.1rc3 · historical development checkpoint (superseded by v2.0.1)
 
 Add repeatable exact-commit source ZIP and offline wheel/clean-install verification, plus contribution, data-safety and candidate release notes.
 
