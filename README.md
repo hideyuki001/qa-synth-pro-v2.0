@@ -1,15 +1,15 @@
 # QA Synth Pro · 2.0.1-rc2
 
-**[Download RC2 ZIP / 試験版をダウンロード](https://github.com/hideyuki001/qa-synth-pro-v2.0/archive/refs/heads/v2.0.1-rc2.zip)** · [Fork](https://github.com/hideyuki001/qa-synth-pro-v2.0/fork)
+**[Download RC2 ZIP](https://github.com/hideyuki001/qa-synth-pro-v2.0/archive/refs/heads/v2.0.1-rc2.zip)** · [Fork](https://github.com/hideyuki001/qa-synth-pro-v2.0/fork)
 
 Public preview. To include this version in a fork, uncheck “Copy the default branch only” and switch to v2.0.1-rc2.
 
-[日本語](README.ja.md) · [Checklist](review.md) · [Record format](FORMAT.md) · [Migration](CHANGELOG.md)
+[Japanese guide](README.ja.md) · [Checklist](review.md) · [Record format](FORMAT.md) · [Migration](CHANGELOG.md)
 
 Check short English or Chinese → Japanese translations with a human reviewer. Optional local software compares a review record to your input and checks the quoted passages. It does not generate translations or decide whether a repair is correct.
 
 ## Review with AI
-Give [review.md](review.md) and an authorized source, draft and context to your AI. Every review includes a recommendation with a reason. Expect a full optional rewrite when it helps, a specific explanation when keeping the wording, or a clarification step when the meaning is unresolved. Mandatory corrections stay separate.
+Give [review.md](review.md) and an authorized source, draft and context to your AI. Review explanations default to English. You can request another language. Every review includes a recommendation with a reason. Expect a full optional rewrite when it helps, a specific explanation when keeping the wording, or a clarification step when the meaning is unresolved. Mandatory corrections stay separate.
 
 [Optional edit](examples/refine.json) · [Keep](examples/keep.json) · [Required fix](examples/mandatory.json) · [Clarify](examples/clarify.json)
 
@@ -22,7 +22,7 @@ Expect exit 3, pending human review. Omit the flag for legacy eight-field record
 ## First review
 Unzip and open the folder containing **check.py**. Manual review only needs a UTF-8 text editor. The five-minute target has not been tested with new users.
 
-1. Open [input.json](examples/input.json). “Only after approval” became 承認前 (before). Decide whether to flag it. Compare [start.json](examples/start.json), where the repair restores the timing.
+1. Open [input.json](examples/input.json). “Only after approval” became “before approval” in the Japanese draft. Decide whether to flag it. Compare [start.json](examples/start.json), where the repair restores the timing.
 2. Keep your own original in a separate file with source, target and context (use "" if absent). Follow [review.md](review.md) and [FORMAT.md](FORMAT.md), or give both files plus authorized data to an approved AI. Save the complete response as a single JSON object. Do not overwrite your original or send sensitive text to an unapproved service.
 3. Optional local check from that folder with Python 3.10+ (tested 3.12.16), no dependencies. Substitute py -3 on Windows. Use small trusted files.
 

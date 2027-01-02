@@ -4,14 +4,14 @@
   "context": "ボタン名",
   "source_quote": "Save",
   "target_quote": "保存",
-  "reason": "保存操作を表す標準的なボタン名です。",
+  "reason": "The Japanese label is the standard command for saving.",
   "verdict": "OK",
   "repair": "",
   "recommendation": {
     "action": "KEEP",
     "text": "",
-    "rationale": "「保存」を推奨します。「保存する」に延ばしても操作の情報は増えません。",
-    "recheck": "操作の種類とボタン名の簡潔さを確認しました。",
+    "rationale": "Keep the short label. A longer verb form adds no information about the action.",
+    "recheck": "Checked the action and the space needed for a button label.",
     "risk": "LOW",
     "adjudication": false
   }

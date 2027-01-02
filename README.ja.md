@@ -1,5 +1,6 @@
 # QA Synth Pro · 2.0.1-rc2
 
+評価の説明は標準で英語です。日本語で受け取る場合は「判定理由・改善理由・再確認結果は日本語で回答してください」と添えてください。
 **[Download RC2 ZIP / 試験版をダウンロード](https://github.com/hideyuki001/qa-synth-pro-v2.0/archive/refs/heads/v2.0.1-rc2.zip)** · [Fork](https://github.com/hideyuki001/qa-synth-pro-v2.0/fork)
 
 公開試験版です。Forkで試す場合は既定ブランチだけをコピーする設定を外し、v2.0.1-rc2 を選んでください。

@@ -4,14 +4,14 @@
   "context": "ヘルプ画面。簡潔で丁寧な操作説明。",
   "source_quote": "to view the details",
   "target_quote": "詳細を表示するためには",
-  "reason": "操作と目的は正確です。",
+  "reason": "The action and purpose are accurate.",
   "verdict": "OK",
   "repair": "",
   "recommendation": {
     "action": "REFINE",
     "text": "詳細を表示するには、ボタンをクリックしてください。",
-    "rationale": "「ため」を省き、目的と操作を短く結びます。",
-    "recheck": "クリック操作、表示対象、丁寧さを維持しています。",
+    "rationale": "Omitting ため makes the link between purpose and action more concise.",
+    "recheck": "Checked the click action, the details to display and the polite register.",
     "risk": "LOW",
     "adjudication": false
   }

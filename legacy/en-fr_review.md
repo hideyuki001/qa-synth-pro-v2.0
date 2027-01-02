@@ -6,57 +6,40 @@
 ## 🔹 Candidate Translation (FR)
 > « Découvrez une nouvelle façon de communiquer avec votre public. »
 
----
+## Semantic Layout (AC)
 
-## 🧩 5-Axis Self-Review
+“Découvrez” invites readers to discover a new way to reach their audience. It adapts the English invitation to French marketing copy. **Good.**
 
-① **Semantic Layout (AC)**  
-- コア要素「experience → a new way → connecting → audience」が正しく再現されている。  
-- 動詞 "Experience" を "Découvrez" に変換し、文化的に自然なトーンへ調整。  
-✅ 評価: 良好  
+## Structural Flow (LG/RD)
 
----
+The imperative needs no explicit subject. The phrases follow a natural French order. **Good.**
 
-② **Structural Flow (LG/RD)**  
-- 主語は省略され、命令形で直訳よりもフランス語らしい構造。  
-- 文の幹は安定しており、句の順序も自然。  
-✅ 評価: 良好  
+## Spacetime Dynamics (RD)
 
----
+The invitation looks ahead to a new experience. The sequence is clear. **Good.**
 
-③ **Spacetime Dynamics (RD)**  
-- 原文の「未来志向・体験を促す」流れを保持。  
-- トークンの流れも滑らか。  
-✅ 評価: 良好  
+## FPE Standards (AC/TM/RD/FL)
 
----
+The tone fits promotional copy. Check whether the brief calls for communication or a closer emotional connection. **Very good.**
 
-④ **FPE Standards (AC/TM/RD/FL)**  
-- 誤訳なし。スタイルはマーケティング文脈に適切。  
-- 読み手にとって自然で違和感がない。  
-✅ 評価: 非常に良好  
+## Neural Alignment
 
----
+The phrase “communiquer avec votre public” maps the action to its audience. **Good.**
 
-⑤ **Neural Alignment (Alignment)**  
-- 動詞-目的語の関係 ("connect with audience" → "communiquer avec votre public") が保持されている。  
-- 並列構造も学習可能な形で再現。  
-✅ 評価: 良好  
+## Optional Resonance
 
----
+“Découvrez” opens with a positive invitation and sets a clear rhythm.
 
-💭 **Optional Resonance**  
-- 「Découvrez」でポジティブな呼びかけがあり、リズムも良い。  
+## Alternative wording
 
----
+> « Vivez une nouvelle manière de vous rapprocher de votre public. »
 
-## 🔁 Revision Proposal
-- 代替例: « Vivez une nouvelle manière de vous rapprocher de votre public. »  
-→ 「Vivez」を使うと体験の臨場感が強まり、より感情的な響きになる。  
+“Vivez” makes the experience more immediate. “Vous rapprocher” suggests greater closeness, so check the brand voice first.
 
----
+## Illustrative scores
 
-## 📊 Recommended Score
-- BLEU ≈ 91  
-- ROUGE-L ≈ 0.89  
-- 総合評価: **A**（高品質、わずかに改善余地あり）
+These values are simulated for training purposes.
+
+- BLEU ≈ 91
+- ROUGE-L ≈ 0.89
+- Overall rating **A** — high quality with room for refinement.

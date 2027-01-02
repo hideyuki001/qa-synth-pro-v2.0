@@ -1,85 +1,69 @@
-# 🔁 QA Synth Pro v2.0 — Google Docs Self-Review Template
+# QA Synth Pro | Google Docs review worksheet
 
-📄 **使い方:**  
-このテンプレートを Google Docs にコピーして使います。  
-翻訳ごとにページを複製し、各評価軸にコメントを記入してください。  
+Copy this worksheet into Google Docs. Duplicate it for each translation. Quote the relevant words when explaining a finding.
 
----
+## Source
 
-## 📝 原文 (Source)
-[ここに原文を貼り付け]
+[Paste the original text here.]
 
+## Candidate translation
 
-## 📝 訳文 (Candidate Translation)
-[ここに翻訳文を貼り付け]
+[Paste the draft here.]
 
+## Semantic Layout (AC)
 
----
+- Does the draft preserve the main claim?
+- Do the subject and predicate still correspond?
+- Does the new word order preserve the logic?
 
-## ① Semantic Layout (意味配置: AC)
-- 核となる意味要素は保持されているか？  
-- 主語・述語は正しく対応しているか？  
-- 語順の変更は論理的に正しいか？  
+Comments and evidence —
 
-**コメント:**  
+## Structural Flow (LG/RD)
 
----
+- Is the main clause clear?
+- Do sentence length, punctuation and connectors support the meaning?
+- Can readers tell which clauses depend on others?
 
-## ② Structural Flow (構造の流れ: LG/RD)
-- 主語–述語の「幹」は安定しているか？  
-- 文長・句読点・接続詞は適切か？  
-- 複文の従属関係は明確か？  
+Comments and evidence —
 
-**コメント:**  
+## Spacetime Dynamics (RD)
 
----
+- Do events occur in the same order?
+- Are causes and effects preserved?
+- Is the sequence easy to follow?
 
-## ③ Spacetime Dynamics (時間・因果の流れ: RD)
-- 時系列や因果関係は保持されているか？  
-- 情報の流れは読みやすいか？  
+Comments and evidence —
 
-**コメント:**  
+## FPE Standards (AC/TM/RD/FL)
 
----
+- Have you corrected mistranslations and awkward wording?
+- Are terminology, style and register appropriate for the reader?
 
-## ④ FPE Standards (ポストエディット基準: AC/TM/RD/FL)
-- 誤訳・不自然な表現は修正済みか？  
-- 文体・レジスターは適切か？  
-- 読者に自然に伝わるか？  
+Comments and evidence —
 
-**コメント:**  
+## Neural Alignment
 
----
+- Can you match the participants, actions and objects across languages?
+- How do the clause structures differ?
+- Are parallel ideas aligned?
 
-## ⑤ Neural Alignment (AI学習適合性)
-- SVO 構造は明確か？  
-- 構文木の形はソースと近いか？  
-- モデルにとって学習可能な並列関係か？  
+Comments and evidence —
 
-**コメント:**  
+## Optional Resonance
 
----
+- Does the text sound natural aloud?
+- Does it preserve the rhythm and imagery?
 
-## 💭 Optional Resonance (リズム・響き)
-- 音読して自然か？  
-- リズム・イメージ喚起はあるか？  
-
-**コメント:**  
-
----
-
-## 🔁 修正案 (Revision Proposal)
-ここに改善した訳文を記入
+Comments and evidence —
 
 
----
+## Proposed revision
 
+[Enter the revised translation and explain any changes.]
 
-## Decision / 判定
-OK / ERROR / HOLD
+## Decision
 
-Evidence / 根拠：
-
-Question if unresolved / 保留時の質問：
-
-Reviewer / 確認者：
+- Verdict — OK / ERROR / HOLD
+- Evidence —
+- Question if unresolved —
+- Reviewer —

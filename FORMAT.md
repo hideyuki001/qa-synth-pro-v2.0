@@ -1,10 +1,12 @@
 # JSON mode · RC2
+Write explanations in English unless another language is requested. Keep quotations verbatim and proposed translations in Japanese.
+
 Return one JSON object without markdown. These nine fields are required for new reviews.
 
 - source, target, context — copy the three original strings exactly.
 - verdict — OK, ERROR or HOLD.
 - source_quote, target_quote — nonempty verbatim spans. For omissions quote nearby words.
-- reason — specific Japanese evidence. For HOLD end with the missing-context question (? or ？).
+- reason — specific evidence. For HOLD end with the missing-context question (? or ？).
 - repair — full minimal correction for ERROR. Empty string for OK and HOLD.
 - recommendation — always include this object, even with OK.
 
@@ -12,8 +14,8 @@ Return one JSON object without markdown. These nine fields are required for new 
 |---|---|
 | action | REFINE or KEEP for OK/ERROR. CLARIFY for HOLD. |
 | text | Full optional translation for REFINE, different from both original and mandatory repair. Otherwise empty string. |
-| rationale | Specific benefit, reason to keep, or concrete clarification step in Japanese. |
-| recheck | Explain what you checked against the source and any unresolved constraint in Japanese. |
+| rationale | Specific benefit, reason to keep, or concrete clarification step. |
+| recheck | Explain what you checked against the source and any unresolved constraint. |
 | risk | LOW, MEDIUM or HIGH residual risk. HOLD cannot be LOW. |
 | adjudication | Boolean. True for HOLD or HIGH. False does not grant approval. |
 

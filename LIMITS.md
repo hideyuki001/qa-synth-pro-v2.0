@@ -1,4 +1,3 @@
-# Scope / 適用範囲
+# Scope
 One small UTF-8 record per run. No network or automatic approval. Matching checks decoded strings without normalization. Substrings can be ambiguous. Questions can be meaningless despite punctuation. Standalone operators and icons are allowed as repairs. Reasons still need letters or digits. Three ASCII dots alone are reserved as a placeholder. Very short questions may be rejected. The placeholder list is finite. Change detection uses NFC and filters control and format characters. Joiner-only changes in emoji may be missed. Keep the original and review manually if flagged. Files are read into memory. Restrict input to trusted small documents. Do not treat external AI as a secure processor by default.
-短文1件用です。引用の実在や疑問符を検査しても根拠の十分性は分かりません。誤った修正、理由との矛盾は通り得ます。演算子やアイコンだけの修正も可能ですが、理由には文字や数字が必要です。半角ピリオド3個のみは仮記入として扱います。変更の有無はNFCで比較します。短い質問や結合制御文字だけの変更は拒否されることがあります。原本を保持し、人が確認してください。
-No human timing study, cross-model guarantee or production accuracy claim. 人による所要時間や実務精度は未検証です。
+No human timing study, cross-model guarantee or production accuracy claim.

@@ -6,57 +6,40 @@
 ## 🔹 Candidate Translation (JA)
 > 「新しい政策は、経済成長を維持しつつ、エネルギー消費を削減することを目的としている。」
 
----
+## Semantic Layout (AC)
 
-## 🧩 5-Axis Self-Review
+The policy aims to reduce energy consumption while maintaining growth. The draft preserves both aims and identifies the policy as the subject. **Good.**
 
-① **Semantic Layout (AC)**  
-- 核となる意味要素（policy → aims → reduce energy consumption / maintain growth）が正しく再現されている。  
-- 主語（政策）と述語（目的としている）が対応しており、文意は保持。  
-✅ 評価: 良好  
+## Structural Flow (LG/RD)
 
----
+The Japanese sentence keeps a clear link between the policy and its purpose. The connective つつ links the two actions. **Good.**
 
-② **Structural Flow (LG/RD)**  
-- 主語–述語の「幹」は安定している。  
-- 接続（「つつ」）によって並列関係が自然に表現。  
-✅ 評価: 良好  
+## Spacetime Dynamics (RD)
 
----
+Growth is to continue while consumption falls. The draft preserves this overlap. **Good.**
 
-③ **Spacetime Dynamics (RD)**  
-- 原文の因果・並列構造「while maintaining」を「～つつ」で的確に表現。  
-- 時間軸・論理軸とも崩れていない。  
-✅ 評価: 良好  
+## FPE Standards (AC/TM/RD/FL)
 
----
+The formal register suits a policy document. The wording introduces no shift in tense. **Very good.**
 
-④ **FPE Standards (AC/TM/RD/FL)**  
-- 誤訳なし。文体は政策文書らしいフォーマル体。  
-- MT 出力で出がちな tense shift / unnatural order も見られない。  
-✅ 評価: 非常に良好  
+## Neural Alignment
 
----
+Both actions and their objects can be traced back to the source despite the different word order. **Good.**
 
-⑤ **Neural Alignment (Alignment)**  
-- 英文の SVO 構造を日文で保持（政策 → 目的 → 消費削減 / 成長維持）。  
-- 並列の扱いもモデルに学習可能な形。  
-✅ 評価: 良好  
+## Optional Resonance
 
----
+The sentence reads naturally as policy prose.
 
-💭 **Optional Resonance**  
-- 語感は政策文書として自然。リズムも問題なし。  
+## Alternative wording
 
----
+> 「エネルギー消費削減を図りつつ、経済成長を維持することを目指す政策」
 
-## 🔁 Revision Proposal
-- 改善例: 「エネルギー消費削減を図りつつ、経済成長を維持することを目指す政策」  
-→ 文末の「目指す政策」とすると、タイトル用途により響きが強まる。  
+The shorter alternative works as a headline. Keep the original sentence in running text.
 
----
+## Illustrative scores
 
-## 📊 Recommended Score
-- BLEU ≈ 95  
-- ROUGE-L ≈ 0.92  
-- 総合評価: **S**（高品質、修正不要）
+These values are simulated for training purposes.
+
+- BLEU ≈ 95
+- ROUGE-L ≈ 0.92
+- Overall rating **S** — no correction needed.

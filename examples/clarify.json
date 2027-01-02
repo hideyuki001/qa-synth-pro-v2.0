@@ -4,14 +4,14 @@
   "context": "画面不明",
   "source_quote": "it",
   "target_quote": "タブ",
-  "reason": "対象を特定できません。閉じるのはタブですか、ウィンドウですか？",
+  "reason": "The object is unclear. Should the user close a tab or a window?",
   "verdict": "HOLD",
   "repair": "",
   "recommendation": {
     "action": "CLARIFY",
     "text": "",
-    "rationale": "画面IDを照会し、ウィンドウが対象なら「ウィンドウを閉じます」に変更します。",
-    "recheck": "閉じる操作は一致し、対象だけが未確定です。",
+    "rationale": "Check the screen identifier and name the window if that is the intended object.",
+    "recheck": "The action matches. The object still needs confirmation.",
     "risk": "MEDIUM",
     "adjudication": true
   }

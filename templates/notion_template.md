@@ -1,73 +1,69 @@
-# 🔁 QA Synth Pro v2.0 — Notion Self-Review Template
+# QA Synth Pro | Notion review worksheet
 
-## 🎯 Translation Self-Review (5 Axes + Optional Resonance)
+Copy this worksheet into Notion. Duplicate it for each translation. Quote the relevant words when explaining a finding.
 
----
+## Source
 
-## ① Semantic Layout (意味配置: AC)
-- [ ] ソース文の意味の核を保持しているか？
-- [ ] 主語・述語が正しく対応しているか？
-- [ ] 語順変更があっても論理は維持されているか？
+[Paste the original text here.]
 
-📝 コメント：
+## Candidate translation
 
----
+[Paste the draft here.]
 
-## ② Structural Flow (構造の流れ: LG/RD)
-- [ ] 主語–述語の「幹」は安定しているか？
-- [ ] 文の長さ・句読点・接続詞は自然か？
-- [ ] 複文の従属関係は明確か？
+## Semantic Layout (AC)
 
-📝 コメント：
+- [ ] Does the draft preserve the main claim?
+- [ ] Do the subject and predicate still correspond?
+- [ ] Does the new word order preserve the logic?
 
----
+Comments and evidence —
 
-## ③ Spacetime Dynamics (時間・因果の流れ: RD)
-- [ ] 時系列は正しく保持されているか？
-- [ ] 因果関係は崩れていないか？
-- [ ] 読み手の処理フローが自然か？
+## Structural Flow (LG/RD)
 
-📝 コメント：
+- [ ] Is the main clause clear?
+- [ ] Do sentence length, punctuation and connectors support the meaning?
+- [ ] Can readers tell which clauses depend on others?
 
----
+Comments and evidence —
 
-## ④ FPE Standards (ポストエディット基準: AC/TM/RD/FL)
-- [ ] 誤訳は修正されているか？
-- [ ] 不自然な語順は直っているか？
-- [ ] 文体・レジスターは適切か？
+## Spacetime Dynamics (RD)
 
-📝 コメント：
+- [ ] Do events occur in the same order?
+- [ ] Are causes and effects preserved?
+- [ ] Is the sequence easy to follow?
 
----
+Comments and evidence —
 
-## ⑤ Neural Alignment (AI学習適合性)
-- [ ] 主語–述語–目的語の対応は明確か？
-- [ ] 構文木の形はソースと近いか？
-- [ ] 並列構造はモデル学習に適しているか？
+## FPE Standards (AC/TM/RD/FL)
 
-📝 コメント：
+- [ ] Have you corrected mistranslations and awkward wording?
+- [ ] Are terminology, style and register appropriate for the reader?
 
----
+Comments and evidence —
 
-## 💭 Optional Resonance (リズム・響き)
-- [ ] 音読して自然か？
-- [ ] イメージ喚起やリズムはあるか？
+## Neural Alignment
 
-📝 コメント：
+- [ ] Can you match the participants, actions and objects across languages?
+- [ ] How do the clause structures differ?
+- [ ] Are parallel ideas aligned?
 
----
+Comments and evidence —
 
-## 🔁 Revision Proposal (修正案)
-📝 提案訳：
+## Optional Resonance
 
----
+- [ ] Does the text sound natural aloud?
+- [ ] Does it preserve the rhythm and imagery?
+
+Comments and evidence —
 
 
-## Decision / 判定
-OK / ERROR / HOLD
+## Proposed revision
 
-Evidence / 根拠：
+[Enter the revised translation and explain any changes.]
 
-Question if unresolved / 保留時の質問：
+## Decision
 
-Reviewer / 確認者：
+- Verdict — OK / ERROR / HOLD
+- Evidence —
+- Question if unresolved —
+- Reviewer —
