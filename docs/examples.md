@@ -15,12 +15,12 @@ Each case demonstrates how the **5-axis evaluation** and optional resonance are 
 
 **Highlights:**  
 - Semantic Layout preserved (policy → aims → reduce consumption / maintain growth)  
-- Structural Flow stable via 「つつ」 conjunction  
+- Structural Flow stable through the connective つつ (“while”)
 - No FPE errors, style appropriate for policy documents  
 - Neural alignment (SVO mapping) intact  
-- Score: BLEU ≈ 95 / ROUGE-L ≈ 0.92 / **Rating: S**
+- Simulated score: BLEU ≈ 95 / ROUGE-L ≈ 0.92 / **Rating: S**
 
-📄 Full file: [`examples/en-ja_review.md`](../examples/en-ja_review.md)
+[Read the full review](../examples/en-ja_review.md)
 
 ---
 
@@ -33,13 +33,13 @@ Each case demonstrates how the **5-axis evaluation** and optional resonance are 
 
 **Highlights:**  
 - Semantic Layout: Core meaning (submit + check format) correctly mapped  
-- Structural Flow: Imperative maintained with 丁寧体  
+- Structural Flow: Imperative maintained with a polite Japanese request
 - Spacetime Dynamics: Clear sequence (before → action)  
 - FPE Standards: Smooth, no unnatural word order  
 - Neural Alignment: Verb-object mapping (检查 → 確認する) preserved  
-- Score: BLEU ≈ 93 / ROUGE-L ≈ 0.90 / **Rating: S**
+- Simulated score: BLEU ≈ 93 / ROUGE-L ≈ 0.90 / **Rating: S**
 
-📄 Full file: `examples/cn-ja_review.md` (to be added)
+[Read the full review](../examples/cn-ja_review.md)
 
 ---
 
@@ -57,9 +57,9 @@ Each case demonstrates how the **5-axis evaluation** and optional resonance are 
 - FPE Standards: Correct register for marketing  
 - Neural Alignment: Verb-object mapping reproducible  
 - Resonance: Natural cadence, stylistic appeal  
-- Score: BLEU ≈ 91 / ROUGE-L ≈ 0.89 / **Rating: A**
+- Simulated score: BLEU ≈ 91 / ROUGE-L ≈ 0.89 / **Rating: A**
 
-📄 Full file: `examples/en-fr_review.md` (to be added)
+[Read the full review](../examples/en-fr_review.md)
 
 ---
 

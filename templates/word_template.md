@@ -1,39 +1,32 @@
-# 🔁 QA Synth Pro v2.0 — Word Self-Review Template
+# QA Synth Pro | Word review worksheet
 
-📄 **使い方:**  
-このテンプレートを Word に貼り付けて利用してください。  
-翻訳ごとに表を複製し、各セルに記入します。  
+Copy this worksheet into Word. Duplicate it for each translation. Quote the relevant words when explaining a finding.
 
----
+## Source
 
-## 📝 原文 (Source)
-[ここに原文を貼り付け]
+[Paste the original text here.]
 
-## 📝 訳文 (Candidate Translation)
-[ここに翻訳文を貼り付け]
+## Candidate translation
 
----
+[Paste the draft here.]
 
-## 🧩 Self-Review Table (5 Axes + Optional Resonance)
+| Review axis | Questions | Rating | Evidence and comments |
+| --- | --- | --- | --- |
+| Semantic Layout (AC) | Does the draft preserve the main claim? Do the subject and predicate still correspond? Does the new word order preserve the logic? | Good / Needs work | |
+| Structural Flow (LG/RD) | Is the main clause clear? Do sentence length, punctuation and connectors support the meaning? Can readers tell which clauses depend on others? | Good / Needs work | |
+| Spacetime Dynamics (RD) | Do events occur in the same order? Are causes and effects preserved? Is the sequence easy to follow? | Good / Needs work | |
+| FPE Standards (AC/TM/RD/FL) | Have you corrected mistranslations and awkward wording? Are terminology, style and register appropriate for the reader? | Good / Needs work | |
+| Neural Alignment | Can you match the participants, actions and objects across languages? How do the clause structures differ? Are parallel ideas aligned? | Good / Needs work | |
+| Optional Resonance | Does the text sound natural aloud? Does it preserve the rhythm and imagery? | Good / Needs work | |
 
-| 評価軸 | チェック項目 | 評価 | コメント |
-|--------|--------------|------|----------|
-| ① Semantic Layout (意味配置: AC) | 核となる意味保持 / 主語・述語対応 / 語順の妥当性 | □良好 □要改善 |  |
-| ② Structural Flow (構造の流れ: LG/RD) | 主幹安定 / 文長・句読点適切 / 複文の従属関係 | □良好 □要改善 |  |
-| ③ Spacetime Dynamics (時間・因果の流れ: RD) | 時系列保持 / 因果関係保持 / 情報流れの自然さ | □良好 □要改善 |  |
-| ④ FPE Standards (ポストエディット: AC/TM/RD/FL) | 誤訳修正 / 文体適合 / 自然さ | □良好 □要改善 |  |
-| ⑤ Neural Alignment (AI学習適合性) | SVO対応 / 構文木類似性 / 並列関係学習性 | □良好 □要改善 |  |
-| 💭 Optional Resonance (リズム・響き) | 自然な音読 / リズム感 / イメージ喚起 | □良好 □要改善 |  |
+## Proposed revision
 
----
+[Enter the revised translation and explain any changes.]
 
-## 🔁 修正案 (Revision Proposal)
-[ここに改善した訳文を記入]
+## Illustrative scores only
 
----
+These are manual estimates, not measured metrics.
 
-## 📊 スコア (Recommended Score)
-
-- BLEU (擬似): ___ /100  
-- ROUGE-L (擬似): ___ /1.00  
-- 総合評価: **S / A / B**
+- Simulated BLEU ___ / 100
+- Simulated ROUGE-L ___ / 1.00
+- Overall rating S / A / B
