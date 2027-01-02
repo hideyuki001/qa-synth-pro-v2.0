@@ -122,6 +122,14 @@ def validate(row, original=None, require_recommendation=False):
         result["recommendation"] = row["recommendation"]
     return result
 
+def display_text(value):
+    # Normalize CRLF within each displayed field, never across field boundaries.
+    # Literal input binding and original record remain unchanged.
+    value = value.replace("\r\n", "\n")
+    if any((ord(c) < 32 and c not in "\n\t") or 127 <= ord(c) <= 159 for c in value):
+        raise ValueError("human report contains terminal control characters; use JSON mode")
+    return value
+
 def human_report(row, original):
     """Render a verified record for a human; never certify semantic accuracy."""
     if original is None:
@@ -130,7 +138,7 @@ def human_report(row, original):
     rec = row["recommendation"]
     verdict = result["verdict"]
     base = row["repair"] if verdict == "ERROR" else row["target"]
-    mandatory = row["repair"] if verdict == "ERROR" else "None recorded"
+    mandatory = display_text(row["repair"]) if verdict == "ERROR" else "None recorded"
     stop = verdict == "HOLD" or rec["risk"] == "HIGH" or rec["adjudication"]
     # Prefer the mandatory repair or original. Never automatically apply an
     # optional rewrite, nor designate an unresolved record as final.
@@ -139,22 +147,22 @@ def human_report(row, original):
         translation = "No final candidate — clarification required."
     elif stop:
         readiness = "REVISION REQUIRED"
-        translation = "No final candidate — human adjudication required.\n\nPROVISIONAL WORDING (not approved)\n" + base
+        translation = "No final candidate — human adjudication required.\n\nPROVISIONAL WORDING (not approved)\n" + display_text(base)
     else:
         readiness = "READY FOR HUMAN REVIEW"
-        translation = base
-    optional = (rec["text"] + "\nNot applied automatically. " + rec["rationale"]
+        translation = display_text(base)
+    optional = (display_text(rec["text"]) + "\nNot applied automatically. " + display_text(rec["rationale"])
                 if rec["action"] == "REFINE" and not stop else
-                ("Not applied; resolve the recorded risk first. " + rec["rationale"]
-                 if rec["action"] == "REFINE" else rec["rationale"]))
+                ("Not applied; resolve the recorded risk first. " + display_text(rec["rationale"])
+                 if rec["action"] == "REFINE" else display_text(rec["rationale"])))
     # Labels are the local renderer's; all rationale/evidence/recheck text is
     # a supplied review claim and has not been independently semantically verified.
     rendered = "\n\n".join([
         "FINAL TRANSLATION — candidate for human review\n" + translation,
         "MANDATORY CORRECTION (reported)\n" + mandatory,
         "OPTIONAL IMPROVEMENTS / NEXT STEP (reported)\n" + optional,
-        "EVIDENCE (literal anchors matched; reason is a reviewer claim)\nSource: " + row["source_quote"] + "\nDraft: " + row["target_quote"] + "\nReason: " + row["reason"],
-        "REVERIFICATION (reported, not independently checked)\n" + rec["recheck"],
+        "EVIDENCE (literal anchors matched; reason is a reviewer claim)\nSource: " + display_text(row["source_quote"]) + "\nDraft: " + display_text(row["target_quote"]) + "\nReason: " + display_text(row["reason"]),
+        "REVERIFICATION (reported, not independently checked)\n" + display_text(rec["recheck"]),
         "REMAINING RISKS\nRecorded risk: " + rec["risk"] + "\nHuman adjudication: " + str(rec["adjudication"]) + "\nMeaning: UNVERIFIED; acceptance: PENDING; auto_approve: false",
         "DELIVERY READINESS\n" + readiness,
     ])
