@@ -1,0 +1,14 @@
+# QA Synth Pro: contributor and integration guide
+
+This repository is a prompt-based translation review workflow plus a small offline structural JSON checker. It is not an LLM, translation engine, semantic verifier or delivery authority.
+
+## Use the product
+- For a human or an approved AI host: read README.md and quick-review.md; provide source and draft Japanese text. Keep material errors, optional improvements and unresolved questions separate.
+- For an integration: read FORMAT.md and spec/review-record.schema.json (new nine-field shape), then spec/cli-contract.json. Use the local checker with the unmodified original JSON and --require-recommendation. Use --human-report only for an input-bound record. Legacy eight-field records are supported without that flag.
+- Exit 2/3 means pending clarification/review, never formal approval. Meaning remains UNVERIFIED. A literal quote or a valid schema is insufficient to prove a semantic claim.
+
+## Verify changes
+- From an isolated checkout: `python -B -m unittest discover -s tests -v`.
+- From the exact committed source: `python tools/verify_distribution.py` (requires already-installed build dependencies; no network resolver). For a trusted wheel already built from that commit, use --wheel and --sha256.
+- Use original synthetic examples, include correct translations and negative cases. Do not publish customer inputs, private material, credentials or unverifiable scores.
+- Record exact version, actual execution outputs and known limitations. Do not claim human or independent review unless it occurred. Preserve raw evidence and request appropriate human approval for delivery or release.

@@ -53,3 +53,6 @@ Expect VALID, ERROR, MATCH, UNVERIFIED, PENDING and auto_approve false, **exit 3
 Run tests with `python3 -B -m unittest discover -s tests`. [Limits](LIMITS.md) · [MIT](LICENSE) (keep notice). Templates are optional note sheets, legacy files include simulated scores.
 
 [Contributing](CONTRIBUTING.md) · [Security and data handling](SECURITY.md) · [Candidate release notes](RELEASE_NOTES.md)
+
+### Agent and CLI integration
+See [AGENTS.md](AGENTS.md), the [review-record schema](spec/review-record.schema.json) and [CLI contract](spec/cli-contract.json). These document the interchange format, not semantic truth. The local checker is the executable validation boundary.

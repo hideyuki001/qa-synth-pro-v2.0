@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QA Synth Pro nine-field review record (interchange shape)",
+  "description": "This schema documents shape and conditional types only. Use the local checker with the original input for exact text/quote binding and further constraints. It does not verify semantic accuracy or approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source", "target", "context", "verdict", "source_quote", "target_quote", "reason", "repair", "recommendation"],
+  "properties": {
+    "source": {"type": "string", "minLength": 1},
+    "target": {"type": "string", "minLength": 1},
+    "context": {"type": "string"},
+    "verdict": {"enum": ["OK", "ERROR", "HOLD"]},
+    "source_quote": {"type": "string", "minLength": 1},
+    "target_quote": {"type": "string", "minLength": 1},
+    "reason": {"type": "string", "minLength": 1},
+    "repair": {"type": "string"},
+    "recommendation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "text", "rationale", "recheck", "risk", "adjudication"],
+      "properties": {
+        "action": {"enum": ["REFINE", "KEEP", "CLARIFY"]},
+        "text": {"type": "string"},
+        "rationale": {"type": "string", "minLength": 1},
+        "recheck": {"type": "string", "minLength": 1},
+        "risk": {"enum": ["LOW", "MEDIUM", "HIGH"]},
+        "adjudication": {"type": "boolean"}
+      },
+      "allOf": [
+        {"if": {"properties": {"action": {"const": "REFINE"}}}, "then": {"properties": {"text": {"minLength": 1}}}, "else": {"properties": {"text": {"const": ""}}}},
+        {"if": {"properties": {"risk": {"const": "HIGH"}}}, "then": {"properties": {"adjudication": {"const": true}}}}
+      ]
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"verdict": {"const": "ERROR"}}}, "then": {"properties": {"repair": {"minLength": 1}}}, "else": {"properties": {"repair": {"const": ""}}}},
+    {"if": {"properties": {"verdict": {"const": "HOLD"}}}, "then": {"properties": {"recommendation": {"properties": {"action": {"const": "CLARIFY"}, "risk": {"enum": ["MEDIUM", "HIGH"]}, "adjudication": {"const": true}}}}}, "else": {"properties": {"recommendation": {"properties": {"action": {"enum": ["KEEP", "REFINE"]}}}}}}
+  ]
+}

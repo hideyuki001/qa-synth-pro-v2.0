@@ -1,16 +1,69 @@
-name: QA checker regression
+name: QA checker regression and shared portable wheel
 on:
   push:
     branches: [dot/qa-synth-stable]
 permissions: {}
 jobs:
-  regression:
+  build-wheel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      wheel_name: ${{ steps.wheel.outputs.name }}
+      wheel_sha: ${{ steps.wheel.outputs.sha256 }}
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - name: Fetch exact public candidate commit
+        shell: bash
+        run: |
+          set -eu
+          export GIT_TERMINAL_PROMPT=0
+          git -c init.templateDir= init -q source
+          git -C source -c credential.helper= -c core.hooksPath=.git/no-hooks fetch --depth=1 https://github.com/hideyuki001/qa-synth-pro-v2.0.git "$GITHUB_SHA"
+          git -C source -c core.hooksPath=.git/no-hooks checkout --detach FETCH_HEAD
+          test "$(git -C source rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Run checkout regression tests (Linux)
+        shell: bash
+        working-directory: source
+        run: |
+          set -eu
+          python3 --version
+          python3 -B -m unittest discover -s tests -v
+      - name: Build once from exact source ZIP and validate wheel (Linux)
+        id: wheel
+        shell: bash
+        working-directory: source
+        env:
+          PIP_NO_INDEX: "1"
+          PIP_DISABLE_PIP_VERSION_CHECK: "1"
+        run: |
+          set -eu
+          git archive --format=zip -o ../candidate.zip HEAD
+          python3 -m zipfile -e ../candidate.zip ../build-source
+          mkdir ../wheel
+          python3 -m pip wheel --no-index --no-deps --no-build-isolation --wheel-dir ../wheel ../build-source
+          set -- ../wheel/*.whl
+          test "$#" = 1 && test -f "$1"
+          name=$(basename "$1")
+          sha=$(sha256sum "$1" | cut -d ' ' -f 1)
+          python3 -B tools/verify_distribution.py --wheel "$1" --sha256 "$sha"
+          printf 'name=%s\nsha256=%s\n' "$name" "$sha" >> "$GITHUB_OUTPUT"
+          printf 'Verified portable wheel %s SHA256 %s\n' "$name" "$sha"
+      - name: Transfer only the verified self-built wheel within this run
+        id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2, GitHub official
+        with:
+          name: qa-portable-wheel
+          path: wheel/*.whl
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: false
+          include-hidden-files: false
+  verify-wheel:
+    needs: build-wheel
     strategy:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
-            python: python3
           - os: windows-latest
             python: python
           - os: macos-latest
@@ -27,7 +80,7 @@ jobs:
           git -C source -c credential.helper= -c core.hooksPath=.git/no-hooks fetch --depth=1 https://github.com/hideyuki001/qa-synth-pro-v2.0.git "$GITHUB_SHA"
           git -C source -c core.hooksPath=.git/no-hooks checkout --detach FETCH_HEAD
           test "$(git -C source rev-parse HEAD)" = "$GITHUB_SHA"
-      - name: Run standard-library regression tests
+      - name: Run checkout regression tests
         shell: bash
         working-directory: source
         env:
@@ -36,21 +89,21 @@ jobs:
           set -eu
           "$PYTHON_EXE" --version
           "$PYTHON_EXE" -B -m unittest discover -s tests -v
-      - name: Verify exact source ZIP (no wheel build tools required)
-        if: matrix.os != 'ubuntu-latest'
+      - name: Download exact same-run wheel artifact by ID
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0, GitHub official
+        with:
+          artifact-ids: ${{ needs.build-wheel.outputs.artifact_id }}
+          path: wheel
+      - name: Verify source ZIP and install the identical wheel offline
         shell: bash
         working-directory: source
         env:
           PYTHON_EXE: ${{ matrix.python }}
+          WHEEL_NAME: ${{ needs.build-wheel.outputs.wheel_name }}
+          WHEEL_SHA: ${{ needs.build-wheel.outputs.wheel_sha }}
         run: |
           set -eu
-          "$PYTHON_EXE" -B tools/verify_distribution.py --source-only
-      - name: Build portable wheel and verify clean offline installation (Linux)
-        if: matrix.os == 'ubuntu-latest'
-        shell: bash
-        working-directory: source
-        env:
-          PYTHON_EXE: ${{ matrix.python }}
-        run: |
-          set -eu
-          "$PYTHON_EXE" -B tools/verify_distribution.py
+          test -n "$WHEEL_NAME" && test -n "$WHEEL_SHA"
+          test -f "../wheel/$WHEEL_NAME"
+          "$PYTHON_EXE" -B tools/verify_distribution.py --wheel "../wheel/$WHEEL_NAME" --sha256 "$WHEEL_SHA"
+          printf 'Verified same-run wheel %s SHA256 %s\n' "$WHEEL_NAME" "$WHEEL_SHA"
