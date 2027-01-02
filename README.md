@@ -1,8 +1,10 @@
 # QA Synth Pro · 2.0.1rc4 development candidate
 
-**[Download RC2 ZIP](https://github.com/hideyuki001/qa-synth-pro-v2.0/archive/refs/heads/v2.0.1-rc2.zip)** · [Fork](https://github.com/hideyuki001/qa-synth-pro-v2.0/fork)
+**[Start here (English / 日本語)](START-HERE.md)** · [Open current review prompt](quick-review.md) · [Download development candidate ZIP](https://github.com/hideyuki001/qa-synth-pro-v2.0/archive/refs/heads/dot/qa-synth-stable.zip)
 
-Development candidate on a public development branch; the linked RC2 remains the existing public preview. To include this version in a fork, uncheck “Copy the default branch only” and switch to v2.0.1-rc2.
+[Historical public RC2 ZIP](https://github.com/hideyuki001/qa-synth-pro-v2.0/archive/refs/heads/v2.0.1-rc2.zip) · [Fork](https://github.com/hideyuki001/qa-synth-pro-v2.0/fork)
+
+This is the development branch, not a formal release. The historical RC2 is a different build. To use this candidate in a fork, include non-default branches and switch to dot/qa-synth-stable.
 
 [Japanese guide](README.ja.md) · [Checklist](review.md) · [Record format](FORMAT.md) · [Migration](CHANGELOG.md)
 
@@ -37,7 +39,7 @@ Expect exit 3, pending human review. Omit the flag for legacy eight-field record
 
 The complete source ZIP works without installation. The optional Python package adds the `qa-synth-pro` command while retaining `check.py`. See the [installation and troubleshooting guide](INSTALL.md).
 
-## First review
+## Optional record-checking walkthrough (not needed for everyday AI review)
 Unzip and open the folder containing **check.py**. Manual review only needs a UTF-8 text editor. The five-minute target has not been tested with new users.
 
 1. Open [input.json](examples/input.json). “Only after approval” became “before approval” in the Japanese draft. Decide whether to flag it. Compare [start.json](examples/start.json), where the repair restores the timing.
