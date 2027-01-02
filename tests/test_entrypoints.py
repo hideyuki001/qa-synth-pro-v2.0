@@ -20,8 +20,8 @@ class EntryPoints(unittest.TestCase):
                     original.write_text(json.dumps({k: row[k] for k in ("source","target","context")}), encoding="utf8")
                     args = [str(ROOT / "examples" / (name + ".json")), "--input", str(original)]
                     if name != "start": args.append("--require-recommendation")
-                    legacy = subprocess.run([sys.executable,"-I",str(ROOT/"check.py"),*args],cwd=tmp,capture_output=True)
-                    module = subprocess.run([sys.executable,"-m","qa_synth_pro",*args],cwd=ROOT,capture_output=True)
+                    legacy = subprocess.run([sys.executable,"-B","-I",str(ROOT/"check.py"),*args],cwd=tmp,capture_output=True)
+                    module = subprocess.run([sys.executable,"-B","-m","qa_synth_pro",*args],cwd=ROOT,capture_output=True)
                     self.assertEqual((legacy.returncode,module.returncode),(code,code))
                     self.assertEqual(legacy.stdout,module.stdout)
                     out=json.loads(module.stdout)
@@ -32,6 +32,6 @@ class EntryPoints(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             for args in [[], ["--help"], ["--unknown"]]:
                 with self.subTest(args=args):
-                    a=subprocess.run([sys.executable,"-I",str(ROOT/"check.py"),*args],cwd=tmp,capture_output=True)
-                    b=subprocess.run([sys.executable,"-m","qa_synth_pro",*args],cwd=ROOT,capture_output=True)
+                    a=subprocess.run([sys.executable,"-B","-I",str(ROOT/"check.py"),*args],cwd=tmp,capture_output=True)
+                    b=subprocess.run([sys.executable,"-B","-m","qa_synth_pro",*args],cwd=ROOT,capture_output=True)
                     self.assertEqual(a.returncode,b.returncode)

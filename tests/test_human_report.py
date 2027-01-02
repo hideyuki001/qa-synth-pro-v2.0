@@ -27,7 +27,7 @@ class HumanReport(unittest.TestCase):
     def test_cli_input_bound_and_exit(self):
         row,orig=example('refine');
         with tempfile.TemporaryDirectory() as d:
-            r=Path(d)/'record.json';o=Path(d)/'original.json';r.write_text(json.dumps(row));o.write_text(json.dumps(orig));base=[sys.executable,'-I',str(ROOT/'check.py'),str(r),'--human-report'];good=subprocess.run(base+['--input',str(o)],capture_output=True);bad=subprocess.run(base,capture_output=True);self.assertEqual(good.returncode,3);self.assertIn(b'FINAL TRANSLATION',good.stdout);self.assertEqual(bad.returncode,1);self.assertEqual(json.loads(bad.stdout)['record'],'INVALID')
+            r=Path(d)/'record.json';o=Path(d)/'original.json';r.write_text(json.dumps(row));o.write_text(json.dumps(orig));base=[sys.executable,"-B",'-I',str(ROOT/'check.py'),str(r),'--human-report'];good=subprocess.run(base+['--input',str(o)],capture_output=True);bad=subprocess.run(base,capture_output=True);self.assertEqual(good.returncode,3);self.assertIn(b'FINAL TRANSLATION',good.stdout);self.assertEqual(bad.returncode,1);self.assertEqual(json.loads(bad.stdout)['record'],'INVALID')
 
     def test_raw_terminal_control_refused(self):
         r,o=example('keep');r['reason']='Evidence \x1b[2J text';

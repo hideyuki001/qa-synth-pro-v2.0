@@ -58,7 +58,7 @@ class Recommendations(unittest.TestCase):
 
     def test_cli(self):
         for name, code in [('refine',3),('start',1),('clarify',2)]:
-            r=subprocess.run([sys.executable,'-I','check.py','examples/'+name+'.json',
+            r=subprocess.run([sys.executable,"-B",'-I','check.py','examples/'+name+'.json',
                               '--require-recommendation'],cwd=ROOT,capture_output=True)
             self.assertEqual(r.returncode,code)
             self.assertFalse(json.loads(r.stdout)['auto_approve'])

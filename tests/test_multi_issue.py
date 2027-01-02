@@ -15,7 +15,7 @@ class MultiIssue(unittest.TestCase):
             with self.subTest(name=name):
                 f=ROOT/"examples"/(name+"-review.json")
                 o=ROOT/"examples"/(name+"-original.json")
-                proc=subprocess.run([sys.executable,"-I",str(ROOT/"check.py"),str(f),"--input",str(o),"--require-recommendation"],capture_output=True)
+                proc=subprocess.run([sys.executable,"-B","-I",str(ROOT/"check.py"),str(f),"--input",str(o),"--require-recommendation"],capture_output=True)
                 self.assertEqual(proc.returncode,3)
                 result=json.loads(proc.stdout)
                 self.assertEqual((result["input"],result["meaning"],result["acceptance"]),("MATCH","UNVERIFIED","PENDING"))

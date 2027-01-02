@@ -23,7 +23,7 @@ class TestReview(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp)/'test input.json'
             p.write_bytes(data)
-            result = subprocess.run([sys.executable,'-I',str(ROOT/'check.py'),str(p)],
+            result = subprocess.run([sys.executable,"-B",'-I',str(ROOT/'check.py'),str(p)],
                                     cwd=tmp,capture_output=True)
             self.assertEqual(data,p.read_bytes())
             self.assertNotIn(b'Traceback',result.stderr)

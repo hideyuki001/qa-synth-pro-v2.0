@@ -7,14 +7,14 @@ class Contract(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'record.json'
             p.write_text(json.dumps(dict(row,**updates)))
-            r=subprocess.run([sys.executable,'-I',str(root/'check.py'),str(p),'--input',str(root/'examples/input.json')],capture_output=True)
+            r=subprocess.run([sys.executable,"-B",'-I',str(root/'check.py'),str(p),'--input',str(root/'examples/input.json')],capture_output=True)
         self.assertEqual(r.returncode,code)
         result=json.loads(r.stdout)
         self.assertIs(result['auto_approve'],False)
         if code!=1:
             self.assertEqual((result['meaning'],result['acceptance'],result['input']),('UNVERIFIED','PENDING','MATCH'))
     def test_usage(self):
-        self.assertEqual(subprocess.run([sys.executable,str(root/'check.py')],capture_output=True).returncode,64)
+        self.assertEqual(subprocess.run([sys.executable,"-B",str(root/'check.py')],capture_output=True).returncode,64)
     def test_ok_conflict_pending(self):self.invoke(3,verdict='OK',repair='')
     def test_wrong_repair_pending(self):self.invoke(3,repair='Wrong meaning')
     def test_placeholder(self):self.invoke(1,repair='[ＴＯＤＯ]')
